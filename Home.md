@@ -1,1 +1,1 @@
-Welcome to the typed-clojure wiki!
+Notes on Typed Racket
