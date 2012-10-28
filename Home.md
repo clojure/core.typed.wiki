@@ -17,6 +17,7 @@ Small Tasks
   - very little to do IIRC, mostly all there.
 * Figure out how to merge several `CountRange`'s in an intersection
   - eg. `(I (CountRange 1 5) (CountRange 2 4)) => (CountRange 2 4)`
+  - Useful in cases where you know `(seq coll)` and `(<= 4 (count coll))`
 * Support metadata
   - *Almost* works, but `with-meta` should update metadata similar to `assoc` updates heterogeneous maps.
   - This means `with-meta` should be a primitive (no higher order usage)
@@ -27,3 +28,13 @@ Small Tasks
   - ie. `(with-meta {} {:a 1}) => (I (IPersistentMap Nothing Nothing) (IMeta '{:a Number}))`
 * Generalise types in appropriate positions (like Typed Racket)
   - eg. `(loop [a 1] ...)`, `a` should be generalised to `AnyInteger` or `Number` instead of the singleton `1`.
+* How big a job is supporting multimethods?
+  - low hanging fruit is hardcoding `isa?`'s behaviour and linking it up with occurrence typing.
+  - eg. 
+```clojure
+(defmulti mm (fn [a b] [(class a) (class b)]))
+(defmethod mm [Integer Number]
+  [a b]
+  ;; occurrence typing should infer that a : Integer, b : Number.
+  ...)
+```
