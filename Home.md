@@ -1,6 +1,9 @@
 Small Tasks
 
 * Clean up test suite
+* Clean up typed.core
+  - Rearrange stray functions into sections.
+  - consider splitting into multiple files/namespaces.
 * Test that all types of destructuring works
 * Encode which types are safe to coerse to a primitive type, and vice-versa
 * Give a decent error message when a polymorphic function cannot be inferred
@@ -40,3 +43,7 @@ Small Tasks
 ```
 * Ensure that annotations given to Java fields and methods are the same or more specific than the actual Java static type
   - Just need to compare actual type with assumed type via subtyping.
+* Should var annotations be metadata?
+  - I like having full control over my annotations.
+  - I want to know when they change.
+  - Maybe put the type in metadata, but only use the the type in the atoms.
