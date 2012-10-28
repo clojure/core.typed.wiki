@@ -4,7 +4,11 @@ E = easy
 M = medium
 H = hard
 
-* E Clean up test suite
+* E Clean up/check test suite
+  - after dust settles with dissertation work, may be some fishy things
+  - commented out tests
+  - failing tests
+  - big chunks of useless copy-paste copy :)
 * E Clean up typed.core
   - Rearrange stray functions into sections.
   - consider splitting into multiple files/namespaces.
