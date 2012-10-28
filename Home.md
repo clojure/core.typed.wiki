@@ -38,3 +38,5 @@ Small Tasks
   ;; occurrence typing should infer that a : Integer, b : Number.
   ...)
 ```
+* Ensure that annotations given to Java fields and methods are the same or more specific than the actual Java static type
+  - Just need to compare actual type with assumed type via subtyping.
