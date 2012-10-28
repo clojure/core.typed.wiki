@@ -1,1 +1,29 @@
-Notes on Typed Racket
+Small Tasks
+
+* Clean up test suite
+* Test that all types of destructuring works
+* Encode which types are safe to coerse to a primitive type, and vice-versa
+* Give a decent error message when a polymorphic function cannot be inferred
+  - Typed Racket's approach here is good.
+* Use custom exceptions for subtyping and inference errors. (Like Typed Racket)
+  - Currently just throws an exception
+  - There are a few places that need to catch specifically a subtyping exception, and throw other kinds
+* Eliminate `App` type (`TApp` replaces all usages)
+* Make `RClass`'s first class type constructors (like Haskell type constructors)
+  - eg. `Seqable` instead of `(TFn [[x :variance :covariant]] (Seqable x))`
+* Devise better syntax for `TFn`'s (type constructors/functions)
+* Better syntax for `fn>` (anonymous functions with inferred ranges)
+* Support `pfn>` (polymorphic anonymous functions)
+  - very little to do IIRC, mostly all there.
+* Figure out how to merge several `CountRange`'s in an intersection
+  - eg. `(I (CountRange 1 5) (CountRange 2 4)) => (CountRange 2 4)`
+* Support metadata
+  - *Almost* works, but `with-meta` should update metadata similar to `assoc` updates heterogeneous maps.
+  - This means `with-meta` should be a primitive (no higher order usage)
+  - The tricky case is where the target of with-meta already has metadata.
+     - it's too inaccurate to put new metadata alongside the old one
+     - need to "overwrite" all metadata types in the target.
+  - Note: might be useful to formalise this first.
+  - ie. `(with-meta {} {:a 1}) => (I (IPersistentMap Nothing Nothing) (IMeta '{:a Number}))`
+* Generalise types in appropriate positions (like Typed Racket)
+  - eg. `(loop [a 1] ...)`, `a` should be generalised to `AnyInteger` or `Number` instead of the singleton `1`.
