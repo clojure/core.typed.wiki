@@ -5,16 +5,16 @@ M = medium
 H = hard
 
 * E Clean up/check test suite
-  - after dust settles with dissertation work, may be some fishy things
-  - commented out tests
-  - failing tests
-  - big chunks of useless copy-paste copy :)
+  - After dust settles with dissertation work, may be some fishy things
+  - Commented out tests
+  - Failing tests
+  - Big chunks of useless copy-paste copy :)
 * E Clean up typed.core
   - Rearrange stray functions into sections.
-  - consider splitting into multiple files/namespaces.
+  - Consider splitting into multiple files/namespaces.
 * E Annotate more vars in `clojure.core`, and core Clojure namespaces.
-* E Test that all types of destructuring works
-* E Encode which types are safe to coerse to a primitive type, and vice-versa
+* E Test that all types of destructuring work
+* E Encode which types are safe to coerce to a primitive type, and vice versa
 * M Give a decent error message when a polymorphic function cannot be inferred
   - Typed Racket's approach here is good.
 * E Use custom exceptions for subtyping and inference errors. (Like Typed Racket)
@@ -26,7 +26,7 @@ H = hard
 * E Devise better syntax for `TFn`'s (type constructors/functions)
 * E Better syntax for `fn>` (anonymous functions with inferred ranges)
 * E Support `pfn>` (polymorphic anonymous functions)
-  - very little to do IIRC, mostly all there.
+  - Very little to do IIRC, mostly all there.
 * M-H Figure out how to merge several `CountRange`'s in an intersection
   - eg. `(I (CountRange 1 5) (CountRange 2 4)) => (CountRange 2 4)`
   - Useful in cases where you know `(seq coll)` and `(<= 4 (count coll))`
