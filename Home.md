@@ -14,9 +14,13 @@
 - [[Screencasts]] - A series of screencasts demonstrating Typed Clojure usage and development
 - [[User Documentation]] - Some documentation relevant to end-users
 - [[Limitations]] - Known issues
+
+# Contributions
+
 - [[Contribution Guide]] - Some suggestions, requirements, and tips for contributors
 - [[Low Hanging Fruit]] - Contributions needed, start here! Try porting untyped code and typing `clojure.core`!
-
-# Miscellaneous
-
 - [[Small Jobs]] - A list of small jobs compiled December 2012, ideal for those wanting to make smaller contributions or get started.
+
+# Design
+
+- [[Multimethods]]

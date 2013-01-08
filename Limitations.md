@@ -10,6 +10,23 @@ Only map destructuring *without* options is supported.
 
 Other forms of destructuring require equality filters.
 
+## Shadowing bindings
+
+If an argument is shadowed and the shadowed binding is referenced
+in filters or object then the shadow is indistinguishable from the parameter
+and parameter will be incorrectly abstracted.
+
+eg.
+```clojure
+(fn [a]
+  (if (= a 1)
+    (let [a 'foo] ; here this shadows the argument, impossible to recover filters
+      a)          ; in fact any new filters about a will be incorrectly assumed to be the argument
+      false)) 
+```
+
+(See `abstract-result` in `typed/test.clj`)
+
 ## Dotted Functions
 
 A dotted function contains a dotted variable in its function type.
