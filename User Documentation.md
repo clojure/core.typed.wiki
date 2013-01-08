@@ -174,6 +174,50 @@ Protocol definitions should use `typed.core/defprotocol>` (identical syntax to `
 )
 ```
 
+## Primitive Java Arrays 
+
+"Typed" arrays can be created with `into-array>`, which has a 2 and 3 arity version.
+
+The correspondence between Typed Clojure types and Java types is subtle here. Usually
+`into-array>` accepts a Typed Clojure type as its first argument, followed by a collection (as `clojure.core/into-array`).
+
+```clojure
+;; `int` is the primitive int in Java. This creates a primitive array.
+(class (into-array> int [1]))
+;=> [I
+
+;; This is a Number array with nullable elements.
+(class (into-array> (U nil Number) [1]))
+;=> [Ljava.lang.Number;
+
+;; This is a Number array with non-nullable elements.
+;; Notice this generates the same type as before as Java does not distinguish
+;; non-/nullable arrays. Typed Clojure statically disallows nil to be added 
+;; as an element from any Clojure it checks.
+(class (into-array> Number [1]))
+;=> [Ljava.lang.Number;
+
+;; An array of nullable primitive ints does not make sense in Java,
+;; so it is generalised to an array of Objects.
+(class (into-array> (U nil int) [1]))
+;=> [Ljava.lang.Object;
+
+;; Unions are often generalised to Object
+(class (into-array> (U clojure.lang.Symbol Number) [1]))
+;=> [Ljava.lang.Object;
+```
+
+When more control is needed of the Java type, the 3 arity version of `into-array>` accepts
+the Java type (in Typed Clojure syntax) as first argument, followed by the Clojure type, and the collection.
+
+```clojure
+;; Generalising to Number instead of Object.
+(class (into-array> Number (U Integer Number) [1]))
+;=> [Ljava.lang.Number;
+```
+
+The Clojure element type should be a subtype to the Java element type.
+
 ## Declarations
 
 `typed.core/declare-types`, `typed.core/declare-names` and `typed.core/declare-protocols` are similar
