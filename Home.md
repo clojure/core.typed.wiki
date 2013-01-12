@@ -24,3 +24,4 @@
 # Design
 
 - [[Multimethods]]
+- [[Function types]]
