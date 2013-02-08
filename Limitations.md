@@ -35,7 +35,7 @@ eg. map's type:
      `(All [c a b ...]
                 [[a b ... b -> c] (U nil (Seqable a)) (U nil (Seqable b)) ... b -> (Seqable c)]))`
 
-                Currently Typed Clojure does not support *any* checking of use or definition of
+                Currently core.typed does not support *any* checking of use or definition of
                 dotted functions, only syntax to define its type.
 
 ## Rest Arguments

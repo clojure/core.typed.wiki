@@ -10,8 +10,8 @@
 
 # Overview
 
-- [[Rationale]] - Why Typed Clojure exists, what can it do for you?
-- [[Screencasts]] - A series of screencasts demonstrating Typed Clojure usage and development
+- [[Rationale]] - Why core.typed exists, what can it do for you?
+- [[Screencasts]] - A series of screencasts demonstrating core.typed usage and development
 - [[User Documentation]] - Some documentation relevant to end-users
 - [[Limitations]] - Known issues
 

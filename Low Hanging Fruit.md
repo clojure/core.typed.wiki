@@ -1,12 +1,12 @@
 
 # Low hanging fruit (Contributions needed)
 
-The two main activities crucial in these early versions of Typed Clojure are
+The two main activities crucial in these early versions of core.typed are
 
 1. Porting existing untyped code to typed
 2. Typing core Clojure functions
 
-These processes will reveal bugs in type checker and expressiveness limitations of Typed Clojure types.
+These processes will reveal bugs in type checker and expressiveness limitations of core.typed types.
 For example, currently keyword parameters are not supported.
 
 Watch the first three episodic screencasts (above) that demonstrate some of the techniques involved

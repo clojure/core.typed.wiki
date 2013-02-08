@@ -178,8 +178,8 @@ Protocol definitions should use `typed.core/defprotocol>` (identical syntax to `
 
 "Typed" arrays can be created with `into-array>`, which has a 2 and 3 arity version.
 
-The correspondence between Typed Clojure types and Java types is subtle here. Usually
-`into-array>` accepts a Typed Clojure type as its first argument, followed by a collection (as `clojure.core/into-array`).
+The correspondence between core.typed types and Java types is subtle here. Usually
+`into-array>` accepts a core.typed type as its first argument, followed by a collection (as `clojure.core/into-array`).
 
 ```clojure
 ;; `int` is the primitive int in Java. This creates a primitive array.
@@ -192,7 +192,7 @@ The correspondence between Typed Clojure types and Java types is subtle here. Us
 
 ;; This is a Number array with non-nullable elements.
 ;; Notice this generates the same type as before as Java does not distinguish
-;; non-/nullable arrays. Typed Clojure statically disallows nil to be added 
+;; non-/nullable arrays. core.typed statically disallows nil to be added 
 ;; as an element from any Clojure it checks.
 (class (into-array> Number [1]))
 ;=> [Ljava.lang.Number;
@@ -208,7 +208,7 @@ The correspondence between Typed Clojure types and Java types is subtle here. Us
 ```
 
 When more control is needed of the Java type, the 3 arity version of `into-array>` accepts
-the Java type (in Typed Clojure syntax) as first argument, followed by the Clojure type, and the collection.
+the Java type (in core.typed syntax) as first argument, followed by the Clojure type, and the collection.
 
 ```clojure
 ;; Generalising to Number instead of Object.

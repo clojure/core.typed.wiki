@@ -1,7 +1,10 @@
 Contributors must complete a [Clojure CA](http://clojure.org/contributing).
 
-Those interested in hacking with Typed Clojure should watch the first three screencasts.
-They encounter some common problems when hacking Typed Clojure and demonstrate some solutions.
+Pull requests cannot currently be merged. Please open a [Jira](http://dev.clojure.org/jira/browse/CTYP)
+issue and attach patches there.
+
+Those interested in hacking with core.typed should watch the first three screencasts.
+They encounter some common problems when hacking core.typed and demonstrate some solutions.
 
 Currently, the main namespace `typed.core` is split over many files, all
 loaded by `typed/core.clj`.

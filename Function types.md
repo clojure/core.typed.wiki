@@ -1,6 +1,6 @@
 - Function types are quite different from Typed Racket
   - anything can implement the `IFn` interface
-  - In Typed Clojure the `Function` type is more a special type than the type for lambdas
+  - In core.typed the `Function` type is more a special type than the type for lambdas
 
 Common things that are `IFn`s:
 ```clojure
