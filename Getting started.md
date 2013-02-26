@@ -56,3 +56,81 @@ For example, you might observe:
 
 Types, when coupled with an appropriate doc-string, are excellent machine checkable documentation.
 They never go out of date, and are often invaluable as a quick reminder of what a function does.
+
+## A few Details
+
+There are some details to keep in mind when using core.typed before you jump in to use it.
+
+1. All vars must have annotated static types
+
+   Use `clojure.core.typed/ann` to assign types to vars
+
+   eg. This call gives the var `my-fn` in the current namespace the type `[Any -> Any]` (a function of one argument).
+
+   ```clojure
+   (ann my-fn [Any -> Any])
+   ```
+
+2. Type checking is separate to compilation and must be explicitly run
+
+   Use `clojure.core.typed/check-ns` to type check the current namespace.
+   This can be done at the REPL.
+
+3. All function arguments need to be annotated, or default to `Any`.
+
+   Use `clojure.core.typed/ann-form` to annotate a function.
+
+   eg.
+   ```clojure
+   (ann-form #(+ 1 %) [Number -> Number])
+   ```
+
+4. Everything is type checked, but core.typed can ignore certain expressions
+
+   core.typed is early in development and there are Clojure idioms it cannot
+   currently type check. Wrap top-level expressions in `clojure.core.typed/tc-ignore`
+   to ignore them.
+
+5. `print-env` is your friend
+
+   `clojure.core.typed/print-env` takes a debug string and prints the local type environment at the current expression.
+
+6. core.typed understands assertions and conditionals
+
+   Normal "untyped"  Clojure code often use type predicates combined with assertions or conditionals to direct control flow.
+   core.typed uses them to gain type information about the current environment.
+
+7. core.typed understands datatype definitions
+
+   Use `clojure.core.typed/ann-datatype` to give a datatype an expected type.
+
+8. Use `defprotocol>` instead of `defprotocol`
+
+   core.typed currently cannot understand protocol definitions. Simply replace references to `defprotocol`
+   with `clojure.core.typed/defprotocol>`
+
+9. core.typed understands simple multimethods
+  
+   core.typed can infer accurate types for multimethods that dispatch on simple things like keywords or `class`.
+   Just assign an expected type to the multimethod's var with `ann` and core.typed will use it to infer accurate
+   types in each `defmethod`.
+
+10. Types use the current global scope of the namespace
+
+    Simply adding an `(:import ...)` to the `ns` declaration as usual in Clojure brings the class name into scope.
+    Otherwise, refers to classes via their fully qualified name.
+
+11. Use `cf` to experiment at the REPL
+
+    `clojure.core.typed/cf` takes an expression and optionally an expected type and type checks the expression,
+    returning its inferred type.
+
+    eg.
+    ```clojure
+    clojure.core.typed=> (cf (fn [a]
+                               {:pre [(number? a)]}
+                               (inc a)))
+    [(Fn [Any -> java.lang.Number]) {:then tt, :else ff}]
+    ```
+
+    If `cf` returns a vector of results, the first element is the static type.
