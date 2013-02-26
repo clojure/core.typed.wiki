@@ -10,12 +10,12 @@
 
 # Getting Started
 
-- [[Introduction]] - 
+[[Getting Started]]
 
 # Overview
 
 - [[Rationale]] - Why core.typed exists, what can it do for you?
-- [[Screencasts]] - A series of screencasts demonstrating core.typed usage and development
+- [[Screencasts]] - A series of screencasts demonstrating core.typed usage and development. Mostly intended for developers of core.typed.
 - [[User Documentation]] - Some documentation relevant to end-users
 - [[Limitations]] - Known issues
 
