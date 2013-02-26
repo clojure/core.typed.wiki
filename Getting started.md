@@ -60,6 +60,29 @@ For example, you might observe:
 Types, when coupled with an appropriate doc-string, are excellent machine checkable documentation.
 They never go out of date, and are often invaluable as a quick reminder of what a function does.
 
+Types are useful when a program grows, especially when there are multiple contributors.
+If a contribution passes the type system, it gives extra assurance 
+
+## Great, types are the answer!
+
+Not quite. Types can help verify that a program is basically correct, but not if it does the right thing.
+Use as many verification techniques as you can: core.typed works great coupled with unit testing or
+generative testing.
+
+Clojure simply is not built with static typing in mind. It is impractical to expect core.typed alone
+to prevent as many user errors as say Haskell's type system: core.typed either needs to choose some
+subset of Clojure that can be type checked very effectively, or attempt to check all Clojure code
+with less success (it does the latter).
+
+This might seem discouraging, but in practice core.typed will catch all type errors in your code.
+The problem is some Clojure idioms are so flexible it is often impossible to distinguish
+between indended and unintended usage.
+
+A small example: `map` accepts either `nil` or a `Seqable` as a second argument. It is perfectly
+valid to provide an argument that is always `nil`, but it's probably not what the user intended.
+
+So for best results, couple core.typed with all the usual testing/verification techniques.
+
 ## A few Details
 
 There are some details to keep in mind when using core.typed before you jump in to use it.
@@ -156,5 +179,3 @@ There are some details to keep in mind when using core.typed before you jump in 
     ```
 
     If `cf` returns a vector of results, the first element is the static type.
-
-# Functions
