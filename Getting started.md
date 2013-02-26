@@ -103,6 +103,25 @@ There are some details to keep in mind when using core.typed before you jump in 
    Normal "untyped"  Clojure code often use type predicates combined with assertions or conditionals to direct control flow.
    core.typed uses them to gain type information about the current environment.
 
+   ```clojure
+   (let [a (ann-form 1 Number)
+         _ (print-env "before assert")
+         _ (assert (integer? a))
+         _ (print-env "after assert")]))
+
+   ; "before assert"{:env {a java.lang.Number}, 
+   ;                 :props ()}
+   ; "after assert"{:env {_28338 nil, _ nil, a clojure.core.typed/AnyInteger}, 
+   ;                :props ((is clojure.core.typed/AnyInteger a) (when (! (U false nil) _) ff) (when (! (U false nil) _) ff) (when (! (U false nil) _28338) ff))}
+   ```
+
+   The `:env` map is maps local bindings to their current types.
+   `:props` is a list of propositions currently in scope (can usually be ignored, mostly useful for internal debugging purposes).
+
+   Notice the local binding `a` has a more accurate type after the `assert` expression.
+
+   Note: core.typed operates on a hygienic AST, so shadowed bindings will have gensymed names.
+
 7. core.typed understands datatype definitions
 
    Use `clojure.core.typed/ann-datatype` to give a datatype an expected type.
@@ -138,4 +157,4 @@ There are some details to keep in mind when using core.typed before you jump in 
 
     If `cf` returns a vector of results, the first element is the static type.
 
-# 
+# Functions
