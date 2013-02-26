@@ -8,6 +8,10 @@
 
 `(typed.core/cf t)` type checks the form `t`.
 
+# Getting Started
+
+- [[Introduction]] - 
+
 # Overview
 
 - [[Rationale]] - Why core.typed exists, what can it do for you?

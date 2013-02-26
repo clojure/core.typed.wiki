@@ -1,6 +1,9 @@
 # Getting Started
 
-core.typed is an optional type system for Clojure.
+core.typed is an optional type system for Clojure. If you are interesting in how core.typed
+can help you verify your programs as correct, read on.
+
+# Preliminaries
 
 ## "I use Clojure to avoid types!"
 
@@ -134,3 +137,5 @@ There are some details to keep in mind when using core.typed before you jump in 
     ```
 
     If `cf` returns a vector of results, the first element is the static type.
+
+# 
