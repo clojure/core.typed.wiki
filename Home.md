@@ -1,12 +1,12 @@
 # Quickstart
 
-`(typed.core/ann v t)` gives var `v` the static type `t`.
+`(clojure.core.typed/ann v t)` gives var `v` the static type `t`.
 
-`(typed.core/ann-form f t)` ensures form `f` is of the static type `t`.
+`(clojure.core.typed/ann-form f t)` ensures form `f` is of the static type `t`.
 
-`(typed.core/check-ns)` type checks the current namespace.
+`(clojure.core.typed/check-ns)` type checks the current namespace.
 
-`(typed.core/cf t)` type checks the form `t`.
+`(clojure.core.typed/cf t)` type checks the form `t`.
 
 # Getting Started
 
