@@ -1,6 +1,8 @@
+# Getting Started
+
 core.typed is an optional type system for Clojure.
 
-* "I use Clojure to avoid types!"
+## "I use Clojure to avoid types!"
 
 Many of us move to Clojure as relief from Java and all its problems.
 Java's verbosity, redundant type annotations and "stupid" casts
@@ -17,7 +19,7 @@ core.typed has a different story to tell:
 If Java has driven you away from types, core.typed could be pleasant surprise.
 It might even become one of your go-to tools for code verification in Clojure.
 
-* What are types?
+## What are types?
 
 This is a good question, especially in the context of a dynamically-typed (DT) language
 where we don't have "types".
@@ -44,7 +46,7 @@ In summary:
 - types only exist at compile time
 - tags only exist at runtime
 
-* Why types?
+## Why types?
 
 Why use types at all? A static type checker gives earlier and often clearer type errors.
 
