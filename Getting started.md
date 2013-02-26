@@ -71,8 +71,8 @@ generative testing.
 
 Clojure simply is not built with static typing in mind. It is impractical to expect core.typed alone
 to prevent as many user errors as say Haskell's type system: core.typed either needs to choose some
-subset of Clojure that can be type checked very effectively, or attempt to check all Clojure code
-with less success (it does the latter).
+subset of Clojure optimised for user error prevention, or attempt to check all Clojure code
+while making some compromises (it does the latter).
 
 This might seem discouraging, but in practice core.typed will catch all type errors in your code.
 The problem is some Clojure idioms are so flexible it is often impossible to distinguish
