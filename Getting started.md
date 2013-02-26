@@ -61,7 +61,8 @@ Types, when coupled with an appropriate doc-string, are excellent machine checka
 They never go out of date, and are often invaluable as a quick reminder of what a function does.
 
 Types are useful when a program grows, especially when there are multiple contributors.
-If a contribution passes the type system, it gives extra assurance 
+If a contribution passes the type system, we know that it is type correct (type errors are amongst
+the most common user errors in programming).
 
 ## Great, types are the answer!
 
