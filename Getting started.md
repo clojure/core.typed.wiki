@@ -163,28 +163,28 @@ There are some details to keep in mind when using core.typed before you jump in 
 
 ### Types use the current global scope of the namespace
 
-    Simply adding an `(:import ...)` to the `ns` declaration as usual in Clojure brings the class name into scope.
-    Otherwise, refers to classes via their fully qualified name.
+   Simply adding an `(:import ...)` to the `ns` declaration as usual in Clojure brings the class name into scope.
+   Otherwise, refers to classes via their fully qualified name.
 
 ### Use `cf` to experiment at the REPL
 
-    `clojure.core.typed/cf` takes an expression and optionally an expected type and type checks the expression,
-    returning its inferred type.
+   `clojure.core.typed/cf` takes an expression and optionally an expected type and type checks the expression,
+   returning its inferred type.
 
-    eg.
-    ```clojure
-    clojure.core.typed=> (cf (fn [a]
-                               {:pre [(number? a)]}
-                               (inc a)))
-    [(Fn [Any -> java.lang.Number]) {:then tt, :else ff}]
-    ```
+   eg.
+   ```clojure
+   clojure.core.typed=> (cf (fn [a]
+                              {:pre [(number? a)]}
+                              (inc a)))
+   [(Fn [Any -> java.lang.Number]) {:then tt, :else ff}]
+   ```
 
-    If `cf` returns a vector of results, the first element is the static type.
+   If `cf` returns a vector of results, the first element is the static type.
 
 ### Macros & Macro Definitions
 
-    Macro definitions are ignored. The type checker operates on the macroexpanded form from
-    the Compiler's analysis phase.
+   Macro definitions are ignored. The type checker operates on the macroexpanded form from
+   the Compiler's analysis phase.
 
 
 # 
