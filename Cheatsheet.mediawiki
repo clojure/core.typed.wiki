@@ -27,6 +27,10 @@ core.typed is early in development and there are Clojure idioms it cannot
 currently type check. Wrap top-level expressions in `clojure.core.typed/tc-ignore`
 to ignore them.
 
+Suggestion: If porting a namespace to core.typed, initially use `tc-ignore` liberally to ignore problematic
+code while determining the types for expressions. Once most vars are annotated, revisit
+these sites to determine the issue.
+
 = Debugging =
 
 == `print-env` is your friend ==
@@ -80,7 +84,7 @@ Notice the local binding `a` has a more accurate type after the `assert` express
 
 Note: core.typed operates on a hygienic AST, so shadowed bindings will have gensymed names.
 
-= Things to know =
+= Typing core constructs =
 
 == core.typed understands datatype definitions ==
 
