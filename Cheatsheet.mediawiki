@@ -63,7 +63,7 @@ core.typed currently cannot understand protocol definitions. Simply replace refe
 with `clojure.core.typed/defprotocol>`
 
 == core.typed understands simple multimethods ==
-  
+
 core.typed can infer accurate types for multimethods that dispatch on simple things like keywords or `class`.
 Just assign an expected type to the multimethod's var with `ann` and core.typed will use it to infer accurate
 types in each `defmethod`.
