@@ -1,4 +1,4 @@
-== All vars must have annotated static types ==
+= All vars must have annotated static types =
 
 Use `clojure.core.typed/ann` to assign types to vars
 
