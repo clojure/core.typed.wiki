@@ -11,7 +11,7 @@
 # Getting Started Guide
 
 - [[Introduction and Motivation]]
-- Annotations
+- [[Annotations]]
 - Types
 - Functions
 - Polymorphism
