@@ -1,3 +1,0 @@
-[[_TOC_]]
-
-[[Preliminaries]]
