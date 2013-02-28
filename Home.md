@@ -10,7 +10,7 @@
 
 # Getting Started Guide
 
-- Introduction and Motivation
+- [[Introduction and Motivation]]
 - Annotations
 - Functions
 - Polymorphism
