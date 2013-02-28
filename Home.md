@@ -8,16 +8,25 @@
 
 `(clojure.core.typed/cf t)` type checks the form `t`.
 
-# Getting Started
+# Getting Started Guide
 
-[[Getting Started]]
+- Introduction and Motivation
+- Annotations
+- Functions
+- Polymorphism
+- Classes
+- Datatypes and Protocols
+- Debugging
 
 # Overview
 
 - [[Rationale]] - Why core.typed exists, what can it do for you?
+- [[Quick Guide]] - A refresher for users familiar with core.typed
 - [[Screencasts]] - A series of screencasts demonstrating core.typed usage and development. Mostly intended for developers of core.typed.
 - [[User Documentation]] - Some documentation relevant to end-users
 - [[Limitations]] - Known issues
+
+# Guide
 
 # Contributions
 
