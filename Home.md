@@ -12,9 +12,11 @@
 
 - [[Introduction and Motivation]]
 - Annotations
+- Types
 - Functions
 - Polymorphism
 - Classes
+- Interop
 - Datatypes and Protocols
 - Debugging
 
