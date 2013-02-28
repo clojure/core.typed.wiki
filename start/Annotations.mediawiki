@@ -57,12 +57,12 @@ There are several ways to annotate a function type.
 To annotate just the arguments of a `fn`, use the `fn>` wrapper. It is exactly like `fn`,
 except each argument is wrapped in a vector which includes its static type.
 
- clojure.core.typed=> (cf (fn> [[a :- Number]] (+ a 1)))
+ clojure.core.typed=> (cf (fn> ![[a :- Number]] (+ a 1)))
  [(Fn [java.lang.Number -> java.lang.Number]) {:then tt, :else ff}]
 
 All the usual destructuring is supported.
 
- clojure.core.typed=> (cf (fn> [[{:keys [a b c]} :- '{:a Number :b Long :c Double}]] 
+ clojure.core.typed=> (cf (fn> ![[{:keys [a b c]} :- '{:a Number :b Long :c Double}]] 
                             [a b c]))
  [(Fn ['{:a java.lang.Number, :b java.lang.Long, :c java.lang.Double} -> '[java.lang.Number java.lang.Long java.lang.Double]]) 
   {:then tt, :else ff}]
