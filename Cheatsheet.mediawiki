@@ -71,7 +71,6 @@ core.typed uses them to gain type information about the current environment.
        _ (print-env "before assert")
        _ (assert (integer? a))
        _ (print-env "after assert")])
- 
  ; "before assert"{:env {a java.lang.Number}, 
  ;                 :props ()}
  ; "after assert"{:env {_28338 nil, _ nil, a clojure.core.typed/AnyInteger}, 
