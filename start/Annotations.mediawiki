@@ -62,7 +62,7 @@ except each argument is wrapped in a vector which includes its static type.
 
 All the usual destructuring is supported.
 
- clojure.core.typed=> (cf (fn> ![[{:keys [a b c]} :- '{:a Number :b Long :c Double}]] 
+ clojure.core.typed=> (cf (fn> <nowiki>[[{:keys [a b c]} :- '{:a Number :b Long :c Double}]]</nowiki>
                             [a b c]))
  [(Fn ['{:a java.lang.Number, :b java.lang.Long, :c java.lang.Double} -> '[java.lang.Number java.lang.Long java.lang.Double]]) 
   {:then tt, :else ff}]
