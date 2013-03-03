@@ -1,6 +1,6 @@
 # User Documentation
 
-core.typed tutorials, documentation, rationale and guides are [here](http://clojure-doc.org/articles/ecosystem/core_typed/Home.html).
+core.typed tutorials, documentation, rationale and guides are [here](http://clojure-doc.org/articles/ecosystem/core_typed/home.html).
 
 # Contributions
 
