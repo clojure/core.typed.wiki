@@ -12,3 +12,4 @@ core.typed tutorials, documentation, rationale and guides are [here](http://cloj
 
 - [[Multimethods]]
 - [[Function types]]
+- [[Primitives]]
