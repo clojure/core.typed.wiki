@@ -15,6 +15,7 @@ Maintain a database of safe downcasts, provided by the user.
 (alter-class IPersistentVector [[a :variance :covariant]]
    :downcast {Seqable (TFn [x] (IPersistentVector x))})
 
-(alter-class IPersistentVector [[a :variance :covariant]]
-   :downcast {Seqable (TFn [x] (IPersistentVector x))})
+;need to pattern match (Seqable (IMapEntry x y)) ?
+(alter-class IPersistentMap [[a :variance :covariant]]
+   :downcast {Seqable ?})
 ```
