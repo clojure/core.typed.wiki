@@ -20,7 +20,7 @@ Starting simply,
 
 ```clojure
 (Fn [Any -> Any])
-``` 
+```
 
 is a function taking one argument of type `Any`. `[Any -> Any]`
 is an equivalent shorthand for single-arity function types.
@@ -32,7 +32,7 @@ We can specify multiple arities:
 ```clojure
 (Fn [Any -> Any]
     [Any Any -> Any])
-``` 
+```
 
 Here we can call a function of this type with either one or two arguments.
 In this case, the ordered intersection type acts as a simple overloading on arity.
