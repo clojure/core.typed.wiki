@@ -1,9 +1,3 @@
-
----
-title: "Getting Started: Introduction and Motivation"
-layout: article
----
-
 core.typed is an optional type system for Clojure. If you are interesting in how core.typed
 can help you verify your programs as correct, read on.
 
@@ -91,3 +85,5 @@ So for best results, couple core.typed with all the usual testing/verification t
 There are some details to keep in mind when using core.typed before you jump in to use it.
 
 Read the [Quick Guide][Quick Guide], and keep a copy handy when you follow along the rest of the tutorial.
+
+-------
