@@ -90,6 +90,7 @@ Read the [Quick Guide][Quick Guide], and keep a copy handy when you follow along
 
 # Annotations
 
+
 core.typed requires a moderate amount of assistance from the user to help infer types.
 
 There are two main things that need annotating:
@@ -131,18 +132,18 @@ java.lang.Number
  
 ### Vars in other namespaces
 
- Sometimes vars from other namespaces need annotation. Just qualify the var as you
- would in the current namespace (aliases are recognised) to associate it with a static type.
+Sometimes vars from other namespaces need annotation. Just qualify the var as you
+would in the current namespace (aliases are recognised) to associate it with a static type.
 
- ```clojure
- clojure.core.typed=> (cf clojure.core/*compile-path*)
+```clojure
+clojure.core.typed=> (cf clojure.core/*compile-path*)
 #<AssertionError java.lang.AssertionError: Assert failed: Untyped var reference: clojure.core/*compile-path*
- (contains? (clojure.core/deref *var-annotations*) nsym)>
- clojure.core.typed=> (cf (ann clojure.core/*compile-path* String))
- [clojure.core/*compile-path* java.lang.String]
- clojure.core.typed=> (cf clojure.core/*compile-path*)
- java.lang.String
- ```
+(contains? (clojure.core/deref *var-annotations*) nsym)>
+clojure.core.typed=> (cf (ann clojure.core/*compile-path* String))
+[clojure.core/*compile-path* java.lang.String]
+clojure.core.typed=> (cf clojure.core/*compile-path*)
+java.lang.String
+```
 
 ### Unchecked Vars
 
@@ -207,7 +208,7 @@ clojure.core.typed=> (cf (fn> [[{:keys [a b c]} :- '{:a Number :b Long :c Double
                            [a b c]))
 [(Fn ['{:a java.lang.Number, :b java.lang.Long, :c java.lang.Double} -> '[java.lang.Number java.lang.Long java.lang.Double]]) 
  {:then tt, :else ff}]
- ```
+```
 
 ### Full annotation with `ann-form`
 
@@ -225,10 +226,10 @@ This way, you can also assign anonymous functions ordered intersection function 
 ```clojure
 clojure.core.typed=> (cf (fn [a]
                            (cond
-                                                        (number? a) 1
-                                                                                     (symbol? a) 'a))
+                             (number? a) 1
+                             (symbol? a) 'a))
                          (Fn [Number -> Number]
-                                                      [Symbol -> Symbol]))
+                             [Symbol -> Symbol]))
 (Fn [java.lang.Number -> java.lang.Number] 
     [clojure.lang.Symbol -> clojure.lang.Symbol])
 ```
