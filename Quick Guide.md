@@ -1,4 +1,3 @@
-
 ## Design choices
 
 ### All vars must have annotated static types
@@ -56,7 +55,7 @@ eg.
 ```clojure
 clojure.core.typed=> (cf (fn [a]
                            {:pre [(number? a)]}
-                                                      (inc a)))
+                           (inc a)))
 [(Fn [Any -> java.lang.Number]) {:then tt, :else ff}]
 ```
 
@@ -69,7 +68,7 @@ If `cf` returns a vector of results, the first element is the static type.
 ```clojure
 clojure.core.typed=> (cf (let [a (+ 1 2)
                                _ (ann-form a clojure.lang.Symbol)]
-                                                          a))
+                           a))
 #<AssertionError java.lang.AssertionError: Assert failed: 6: Local binding a expected type clojure.lang.Symbol, but actual type clojure.core.typed/AnyInteger
 (or (not expected) (subtype? t (ret-t expected)))>
 ```
@@ -82,8 +81,8 @@ core.typed uses them to gain type information about the current environment.
 ```clojure
 (let [a (ann-form 1 Number)
       _ (print-env "before assert")
-            _ (assert (integer? a))
-                  _ (print-env "after assert")])
+      _ (assert (integer? a))
+      _ (print-env "after assert")])
 ; "before assert"{:env {a java.lang.Number}, 
 ;                 :props ()}
 ; "after assert"{:env {_28338 nil, _ nil, a clojure.core.typed/AnyInteger}, 
@@ -128,4 +127,3 @@ the Compiler's analysis phase.
 
 Simply adding an `(:import ...)` to the `ns` declaration as usual in Clojure brings the class name into scope.
 Otherwise, refers to classes via their fully qualified name.
-

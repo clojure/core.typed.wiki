@@ -1,4 +1,9 @@
 
+---
+title: "Getting Started: Introduction and Motivation"
+layout: article
+---
+
 core.typed is an optional type system for Clojure. If you are interesting in how core.typed
 can help you verify your programs as correct, read on.
 
@@ -11,13 +16,13 @@ and enjoyable: so why go back to types?
 core.typed has a different story to tell:
 - type checking is optional
   - only use the type system where you need it
-  - local type inference is used to infer local bindings
-    - locals rarely need type annotations
-    - it can type check (mostly) normal Clojure code
-      - the Clojure you know and love!
+- local type inference is used to infer local bindings
+  - locals rarely need type annotations
+- it can type check (mostly) normal Clojure code
+  - the Clojure you know and love!
 
-      If Java has driven you away from types, core.typed could be pleasant surprise.
-      It might even become one of your go-to tools for code verification in Clojure.
+If Java has driven you away from types, core.typed could be pleasant surprise.
+It might even become one of your go-to tools for code verification in Clojure.
 
 ## What are types?
 
@@ -72,14 +77,14 @@ to prevent as many user errors as say Haskell's type system: core.typed either n
 subset of Clojure optimised for user error prevention, or attempt to check all Clojure code
 while making some compromises (it does the latter).
 
-  This might seem discouraging, but in practice core.typed will catch all type errors in your code.
-  The problem is some Clojure idioms are so flexible it is often impossible to distinguish
-  between indended and unintended usage.
+This might seem discouraging, but in practice core.typed will catch all type errors in your code.
+The problem is some Clojure idioms are so flexible it is often impossible to distinguish
+between indended and unintended usage.
 
-  A small example: `map` accepts either `nil` or a `Seqable` as a second argument. It is perfectly
-  valid to provide an argument that is always `nil`, but it's probably not what the user intended.
+A small example: `map` accepts either `nil` or a `Seqable` as a second argument. It is perfectly
+valid to provide an argument that is always `nil`, but it's probably not what the user intended.
 
-  So for best results, couple core.typed with all the usual testing/verification techniques.
+So for best results, couple core.typed with all the usual testing/verification techniques.
 
 ## Before we begin
 
