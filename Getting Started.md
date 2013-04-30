@@ -235,3 +235,319 @@ clojure.core.typed=> (cf (fn [a]
 ```
 
 ----------------
+
+# Types
+
+See [[ Types ]].
+
+----------------
+
+# Polymorphism
+
+
+core.typed supports polymorphic function types. They allow us to specify
+function types which are both general and accurate.
+
+## All
+
+The primitive `All` constructor creates a polymorphic binder and scopes
+type variables in a type.
+
+The identity function has a simple polymorphic type:
+
+```clojure
+(All [x]
+  [x -> x])
+```
+
+Read: for all types `x`, a function that takes an `x` and returns an `x`.
+
+Polymorphic types are introduced with annotations, but where are they eliminated?
+We use local type inference to infer type variable types based on how they are used.
+
+```clojure
+(identity :a)
+```
+
+In the above example, we infer `x` to be `Keyword`, and instantiate the polymorphic
+type as `[Keyword -> Keyword]`.
+
+### Bounds
+
+Type variables support upper and lower type bounds, which default to `Any` and `Nothing`
+respectively.
+
+Equivalently, the type:
+
+```clojure
+(All [x] ...)
+```
+
+is shorthand for:
+
+```clojure
+(All [[x :> Nothing :< Any]] ...)
+```
+
+We use bounds to ensure a type variable can only be instantiated to a particular type.
+
+The type of an identity function that only accepts `Number`s can be written:
+
+```clojure
+(All [[x :< Number]]
+  [x -> x])
+```
+
+Bounds do not seem as useful in core.typed as languages like Java or Scala.
+Often, combinations of ordered function intersections and unions are more useful.
+
+Bounds are also recursive: a bound can refer to the variable it's bounding.
+Type variables to the left of the type variable being bounded in the same binder are in scope in a bound.
+
+### Higher-kinded variables
+
+Note: Experimental feature
+
+A type variable can be of a higher-kind.
+
+```clojure
+(def-alias AnyMonad 
+  (TFn [[m :kind (TFn [[x :variance :covariant]] Any)]]
+    '{:m-bind (All [x y]
+                [(m x) [x -> (m y)] -> (m y)])
+      :m-result (All [x]
+                  [x -> (m x)])
+      :m-zero (U (All [x] (m x)) Undefined)
+      :m-plus (U (All [x]
+                   [(m x) * -> (m x)])
+                 Undefined)}))
+```
+
+In this type, `x` is a type function taking a type and returning a type.
+For those familiar with Haskell, `x` is of kind `* -> *`.
+
+The type function is also covariant, which further ensures `x` is instantiated
+to a covariant type function.
+
+----------------
+
+# Occurrence typing
+
+
+core.typed includes an implementation of occurrence typing, which helps the type
+checker refine types according to control flow.
+
+Occurrence typing helps core.typed infer a very accurate type for this expression
+by recognising the semantics of predicates like `symbol?` and `number?`.
+
+```clojure
+clojure.core.typed=> (cf (let [a (ann-form 1 Any)]
+                           (cond
+                             (symbol? a) a
+                             (number? a) a)))
+(U clojure.lang.Symbol java.lang.Number nil)
+```
+
+## Filters
+
+core.typed collects more information than just types for each expression. 
+
+A structure called a filter set is also inferred. A filter set is a collection
+of two filters:
+
+- a filter that is true if the expression is a true value, called the `then` filter
+- a filter that is true if the expression is a false value, called the `else` filter
+
+### Trivial Filters
+
+There are two trivial filters:
+
+- `tt`, the trivially true filter
+- `ff`, the impossible filter
+
+We can use `cf` to check the filters of expressions.
+
+```clojure
+clojure.core.typed=> (cf 1)
+[(Value 1) {:then tt, :else ff}]
+```
+
+The second place of the result vector is the filter set inferred for the expression.
+`{:then tt, :else ff}` reads: the expression could be a true value, but it is impossible
+for it to be a false value. This of course aligns with the semantics of numbers in Clojure.
+
+False values are never true:
+
+```clojure
+clojure.core.typed=> (cf nil)
+[nil {:then ff, :else tt}]
+```
+
+### Positive and Negative Type Filters
+
+Filters can hold information relating bindings to types.
+
+A positive type filter refines a local binding to be a type.
+
+This filter says that the local binding `a` is of type `Number`.
+
+```clojure
+(is Number a)
+```
+
+A negative type filter refines a local binding to *not* be a type.
+
+This filter says that the local binding `a` is *not* of type `Number`.
+
+```clojure
+(! Number a)
+```
+
+### Latent Filters
+
+Filters almost never need to be written directly in normal code. *Latent* filters
+however are very useful, and provide the most useful information to core.typed.
+
+A *latent filter set* is a filter set attached to a function type. It is latent 
+because it is not used directly: instead when a function with a latent filter set
+is called, the filter set is instantiated in a way that makes sense in the current
+context before it is used like a normal filter.
+
+### Predicates
+
+A very common place for a latent filters are in the types for predicates.
+
+The type for `symbol?`, is
+
+```clojure
+[Any -> Boolean :filters {:then (is Symbol 0), :else (! Symbol 0)}]
+```
+
+First, notice that latent type predicates can also take an integer as an identifier.
+The `0` represents the first argument of the function the latent filter set is attached to.
+
+So the latent `then` filter `(is Symbol 0)` says the first argument to `symbol?` is of type `Symbol`
+if the whole expression is a true value. To retrieve a non-latent filter, the `0` is instantiated to 
+the appropriate local binding.
+
+```
+Note: Use `clojure.core.typed/print-filterset` to print the filter set of an expression.
+```
+
+```clojure
+clojure.core.typed=> (cf (let [a (ann-form 1 Any)]
+                           (print-filterset "symbol filters" 
+                             (symbol? a))))
+"symbol filters"
+{:then (is clojure.lang.Symbol a), :else (! clojure.lang.Symbol a)}
+empty-object
+Flow tt
+boolean
+```
+
+By printing the filter set of `(symbol? a)` we can see this in work, which
+has a non-latent filter set of `{:then (is clojure.lang.Symbol a), :else (! clojure.lang.Symbol a)}`.
+
+### Paths and Objects
+
+TODO
+
+-------------------------
+
+# Datatypes and Protocols
+
+
+## Annotating Protocols
+
+`clojure.core.typed/ann-protocol` annotates protocols.
+
+Takes a name and a optionally a :methods keyword argument mapping
+method names to expected types.
+
+Protocol definitions should use `clojure.core.typed/defprotocol>` (identical syntax to `defprotocol`).
+
+```clojure
+(ann-protocol IUnifyWithLVar
+              unify-with-lvar [Term LVar ISubstitutions -> (U ISubstitutions Fail)])
+
+(defprotocol> IUnifyWithLVar
+  (unify-with-lvar [v u s]))
+```
+
+Each protocol method argument (including the first) is explicit in the type annotation.
+Often, the the first argument (aka. `this`) will just be the protocol, but in some cases
+it is convenient to add more general types.
+
+## Annotating datatypes
+
+`clojure.core.typed/ann-datatype` annotates datatypes. 
+
+Takes a name and a vector of fieldname/type type entries.
+
+```clojure
+(ann-datatype Pair [lhs :- Term
+                    rhs :- Term])
+
+(deftype Pair [lhs rhs]
+  ...)
+```
+
+Each protocol extended in `deftype` must have an annotated expected type with `ann-protocol`.
+
+The types for Java interface method are inferred from their corresponding Java type.
+
+----------------
+
+# Typed Wrapper Macros
+
+Due to limitations in core.typed's inference, we require using "typed" versions
+of several core forms.
+
+## loop
+
+Usages of `loop` should be replaced with `clojure.core.typed/loop>`.
+
+The syntax is identical except each loop variable requires a type annotation.
+
+```clojure
+(loop> [[a :- Number] 1
+        [b :- (U nil Number)] nil]
+  ...)
+```
+
+## Named fn's
+
+Named `fn`'s require full annotation for accurate recursive calls inside the `fn` body.
+
+```clojure
+clojure.core.typed=> (cf (ann-form (fn a [n] (+ (a 1) n))
+                                   [Number -> Number]))
+(Fn [java.lang.Number -> java.lang.Number])
+```
+
+## for
+
+Use `clojure.core.typed/for>` instead of `for`. 
+
+`for>` requires annotations for the return type of the body
+of the for, and the left hand side of each binding form.
+
+```clojure
+(for> :- Number
+      [[a :- (U nil AnyInteger)] [1 nil 2 3]
+       :when a]
+  (inc a))
+```
+
+## doseq
+
+Use `clojure.core.typed/doseq>` instead of `doseq`. 
+
+`doseq>` requires annotations for the left hand side of each binding form.
+
+```clojure
+(doseq> [[a :- (U nil AnyInteger)] [1 nil 2 3]
+         :when a]
+   (inc a))
+```
+
