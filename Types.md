@@ -116,7 +116,7 @@ eg.
 
 ```clojure
 (Fn [Any Number * -> Any])
-``` 
+```
 
 is a function taking at least one parameter, and any number of parameters after it
 of type `Number`.
@@ -129,7 +129,7 @@ eg.
 
 ```clojure
 (Fn [Any & {:a Number} -> Any])
-``` 
+```
 
 is a function that takes a fixed parameter and an optional keyword argument `:a`, of 
 type `Number`.
@@ -138,7 +138,7 @@ We can also specify mandatory keyword parameters:
 
 ```clojure
 (Fn [Any & {} :mandatory {:a Number} -> Any])
-``` 
+```
 
 is the same function, except the keyword argumetn `:a` now must be present when calling.
 
@@ -148,7 +148,7 @@ function intersection types:
 ```clojure
 (Fn [Any & {} :mandatory {:a Number :b Number} -> Number]
     [Any & {:a Number :b Number} -> Any])
-``` 
+```
 
 This function type returns a `Number` if provided both `:a` and `:b` parameters,
 otherwise returns `Any` if some other combination of `:a` and `:b` is provided.
