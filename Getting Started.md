@@ -84,3 +84,5 @@ while making some compromises (it does the latter).
 ## Before we begin
 
 There are some details to keep in mind when using core.typed before you jump in to use it.
+
+Read the [Quick Guide][Quick Guide], and keep a copy handy when you follow along the rest of the tutorial.
