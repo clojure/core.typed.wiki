@@ -1,6 +1,8 @@
 # User Documentation
 
-core.typed tutorials, documentation, rationale and guides are [here](http://clojure-doc.org/articles/ecosystem/core_typed/home.html).
+- [[User Guide]] - Start here.
+- [[Types]] - Reference for core.typed types
+- [[Quick Guide]] - Short and useful cheatsheet for core.typed concepts and pitfalls.
 
 # Contributions
 
@@ -13,3 +15,6 @@ core.typed tutorials, documentation, rationale and guides are [here](http://cloj
 - [[Multimethods]]
 - [[Function types]]
 - [[Primitives]]
+- [[Better-HMaps]]
+- [[Better-Metadata]]
+- [[Accurate-downcasting]]
