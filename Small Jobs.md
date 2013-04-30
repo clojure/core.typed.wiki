@@ -4,19 +4,9 @@ E = easy
 M = medium
 H = hard
 
-* E Clean up/check test suite
-  - After dust settles with dissertation work, may be some fishy things
-  - Commented out tests
-  - Failing tests
-  - Big chunks of useless copy-paste copy :)
-* E Clean up typed.core
-  - Rearrange stray functions into sections.
-  - Consider splitting into multiple files/namespaces.
 * E Annotate more vars in `clojure.core`, and core Clojure namespaces.
 * E Test that all types of destructuring work
 * E Encode which types are safe to coerce to a primitive type, and vice versa
-* M Give a decent error message when a polymorphic function cannot be inferred
-  - Typed Racket's approach here is good.
 * E Use custom exceptions for subtyping and inference errors. (Like Typed Racket)
   - Currently just throws an exception
   - There are a few places that need to catch specifically a subtyping exception, and throw other kinds
@@ -40,16 +30,6 @@ H = hard
   - ie. `(with-meta {} {:a 1}) => (I (IPersistentMap Nothing Nothing) (IMeta '{:a Number}))`
 * M Generalise types in appropriate positions (like Typed Racket)
   - eg. `(loop [a 1] ...)`, `a` should be generalised to `AnyInteger` or `Number` instead of the singleton `1`.
-* ? How big a job is supporting multimethods?
-  - low hanging fruit is hardcoding `isa?`'s behaviour and linking it up with occurrence typing.
-  - eg. 
-```clojure
-(defmulti mm (fn [a b] [(class a) (class b)]))
-(defmethod mm [Integer Number]
-  [a b]
-  ;; occurrence typing should infer that a : Integer, b : Number.
-  ...)
-```
 * E Ensure that annotations given to Java fields and methods are the same or more specific than the actual Java static type
   - Just need to compare actual type with assumed type via subtyping.
 * E Should var annotations be metadata?
