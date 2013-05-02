@@ -197,14 +197,14 @@ To annotate just the arguments of a `fn`, use the `fn>` wrapper. It is exactly l
 except each argument is wrapped in a vector which includes its static type.
 
 ```clojure
-clojure.core.typed=> (cf (fn> [[a :- Number]] (+ a 1)))
+clojure.core.typed=> (cf (fn> [a :- Number] (+ a 1)))
 [(Fn [java.lang.Number -> java.lang.Number]) {:then tt, :else ff}]
 ```
 
 All the usual destructuring is supported.
 
 ```clojure
-clojure.core.typed=> (cf (fn> [[{:keys [a b c]} :- '{:a Number :b Long :c Double}]]
+clojure.core.typed=> (cf (fn> [{:keys [a b c]} :- '{:a Number :b Long :c Double}]
                            [a b c]))
 [(Fn ['{:a java.lang.Number, :b java.lang.Long, :c java.lang.Double} -> '[java.lang.Number java.lang.Long java.lang.Double]]) 
  {:then tt, :else ff}]
@@ -485,7 +485,7 @@ it is convenient to add more general types.
 Takes a name and a vector of fieldname/type type entries.
 
 ```clojure
-(ann-datatype Pair [lhs :- Term
+(ann-datatype Pair [lhs :- Term,
                     rhs :- Term])
 
 (deftype Pair [lhs rhs]
@@ -510,8 +510,8 @@ Usages of `loop` should be replaced with `clojure.core.typed/loop>`.
 The syntax is identical except each loop variable requires a type annotation.
 
 ```clojure
-(loop> [[a :- Number] 1
-        [b :- (U nil Number)] nil]
+(loop> [a :- Number 1,
+        b :- (U nil Number) nil]
   ...)
 ```
 
@@ -534,7 +534,7 @@ of the for, and the left hand side of each binding form.
 
 ```clojure
 (for> :- Number
-      [[a :- (U nil AnyInteger)] [1 nil 2 3]
+      [a :- (U nil AnyInteger) [1 nil 2 3],
        :when a]
   (inc a))
 ```
@@ -546,7 +546,7 @@ Use `clojure.core.typed/doseq>` instead of `doseq`.
 `doseq>` requires annotations for the left hand side of each binding form.
 
 ```clojure
-(doseq> [[a :- (U nil AnyInteger)] [1 nil 2 3]
+(doseq> [a :- (U nil AnyInteger) [1 nil 2 3],
          :when a]
    (inc a))
 ```
