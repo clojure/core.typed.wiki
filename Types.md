@@ -6,10 +6,14 @@
 Every type is a subtype to `Any`, written `x <: Any` for all types `x`. Equivalently, any place that `Any` is valid,
 any other type can be used. `Any` is also known as the "Top" type.
 
-Conversely, there are no types that are subtypes to `Nothing`. However for all types `x`
+Conversely, there are no types that are subtypes to `Nothing`, except itself. For all types `x`
 it holds that `Nothing <: x`. Put another way, `Nothing` is a valid type to give use
 in positions expecting any other type. In practice, `Nothing` is not as useful as `Any`,
 and is usually used internally to detect dead code and other code properties.
+It does not make sense to assign a binding the type `Nothing`.
+
+One common usage is an empty sequence, which is inferred to be of type `(Seqable Nothing)`.
+The result type of `throw` is also `Nothing`.
 
 ### Functions
 
