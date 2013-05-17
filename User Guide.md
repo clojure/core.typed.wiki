@@ -1,4 +1,4 @@
-core.typed is an optional type system for Clojure. If you are interesting in how core.typed
+core.typed is an optional type system for Clojure. If you are interested in how core.typed
 can help you verify your programs as correct, read on.
 
 ## "I use Clojure to avoid types!"
