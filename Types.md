@@ -392,7 +392,7 @@ clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :absent-keys #{:a}))]
 ;=> nil
 ```
 
-Finally, `:complete` says that there are no further entries in this map. It takes a boolean value, defaulted to `false`.
+Finally, `:complete?` says that there are no further entries in this map. It takes a boolean value, defaulted to `false`.
 
 ```
 clojure.core.typed=> (cf (let [m (ann-form {} (HMap :complete? true))] 
