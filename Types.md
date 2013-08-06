@@ -353,7 +353,7 @@ clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number}))
 ;=> (HMap :mandatory {:a Number})
 ```
 
-`:optional` keys specify entries that may or may not occur. We also introduce `:absent-keys`, which specifies a set of key types which do not occur. 
+`:optional` keys specify entries that may or may not occur. We also introduce `:absent-keys`, which specifies a set of keyword entries which do not occur. 
 
 Both of these options are related. Think of `:optional` as a shorthand for a union of HMaps with `:mandatory` and `:absent-keys` options.
 
@@ -361,9 +361,9 @@ For example, `(HMap :optional {:a Number, :b Symbol})` is equivalent to:
 
 ```clojure
 (U (HMap :mandatory {:a Number, :b Symbol})
-   (HMap :mandatory {:a Number} :absent-keys #{':a})
-   (HMap :mandatory {:b Number} :absent-keys #{':b})
-   (HMap :absent-keys #{':a ':b}))
+   (HMap :mandatory {:a Number} :absent-keys #{:a})
+   (HMap :mandatory {:b Number} :absent-keys #{:b})
+   (HMap :absent-keys #{:a :b}))
 ```
 
 We use `:optional` often in combination with `:mandatory`:
@@ -386,7 +386,7 @@ clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :mandatory {}))]
                            (:a m)))
 
 ;=> Any
-clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :absent-keys #{':a}))] 
+clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :absent-keys #{:a}))] 
                            (:a m)))
 
 ;=> nil
