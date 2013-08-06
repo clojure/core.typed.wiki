@@ -1,4 +1,3 @@
-
 ## Common types
 
 ### Any and Nothing
@@ -268,17 +267,22 @@ clojure.core.typed=> (cf (atom {}) (Atom1 (IPersistentMap Symbol Number)))
 A rough grammar for core.typed types.
 
 ```
-Type :=  nil
-     |   true
-     |   false
+Type :=  nil | true | false
+     ; Union type
      |   (U Type*)
+     ; Intersection type
      |   (I Type+)
      |   FunctionIntersection
      |   (Value CONSTANT-VALUE)
      |   (Rec [Symbol] Type)
      |   (All [Symbol+] Type)
      |   (All [Symbol* Symbol ...] Type)
-     |   (HMap {Keyword Type*})        ;eg (HMap {:a (Value 1), :b nil})
+     ; HMap syntax
+     |   (HMap :mandatory {Keyword Type*} 
+               :optional {Keyword Type*}
+               :absent-keys #{Keyword*}
+               :complete? Boolean)        ;eg (HMap :mandatory {:a (Value 1), :b nil})
+     ; Mandatory, non-complete HMap syntax
      |   '{Keyword Type*}              ;eg '{:a (Value 1), :b nil}
      |   (Vector* Type*)
      |   '[Type*]
@@ -321,36 +325,80 @@ There is a vector sugar for functions of one arity.
 
 ### Heterogeneous Maps
 
-*Warning*: Heterogeneous maps are alpha and their design is subject to change.
+A heterogeneous map type represents a map with some information about specific keyword keys.
 
-A heterogeneous map type represents a map that has at least a particular set of keyword keys.
+Heterogeneous maps support:
+- presence of specific keys
+- absence of specific keys
+- optional keys
+- fully-specified
 
-```clojure
-clojure.core.typed=> (cf {:a 1})
-[(HMap {:a (Value 1)}) {:then tt, :else ff}]
+The main constructor for heterogeneous maps is the `HMap` constructor.
+
+HMap takes a `:mandatory` keyword argument specifying the entries that always occur in this type. 
+
 ```
-This type can also be written `'{:a (Value 1)}`.
+clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number}))
+;=> (HMap :mandatory {:a Number})
 
-Lookups of known keys infer accurate types.
-
-```clojure
-clojure.core.typed=> (cf (-> {:a 1} :a))
-(Value 1)
+clojure.core.typed=> (cf {} (HMap :mandatory {:a Number}))
+;Type Error (clojure.core.typed:1:30) Expected type: (HMap :mandatory {:a java.lang.Number})
+;Actual: (HMap :mandatory {} :complete? true)
 ```
 
-Currently, they are limited (but still quite useful):
-- the presence of keys is recorded, but not their absence
-- only keyword value keys are allowed.
-
-These rules have several implications.
-
-#### Absent keys
-
-Looking up keys that are not recorded as present give inaccurate types
+We can forget extra keys with just `:mandatory` (because `:complete?` defaults to `false`).
 
 ```clojure
-clojure.core.typed=> (cf (-> {:a 1} :b))
-Any
+clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number}))
+;=> (HMap :mandatory {:a Number})
+```
+
+`:optional` keys specify entries that may or may not occur. We also introduce `:absent-keys`, which specifies a set of key types which do not occur. 
+
+Both of these options are related. Think of `:optional` as a shorthand for a union of HMaps with `:mandatory` and `:absent-keys` options.
+
+For example, `(HMap :optional {:a Number, :b Symbol})` is equivalent to:
+
+```clojure
+(U (HMap :mandatory {:a Number, :b Symbol})
+   (HMap :mandatory {:a Number} :absent-keys #{':a})
+   (HMap :mandatory {:b Number} :absent-keys #{':b})
+   (HMap :absent-keys #{':a ':b}))
+```
+
+We use `:optional` often in combination with `:mandatory`:
+
+```
+clojure.core.typed=> (cf {} (HMap :optional {:a Number}))
+;=> (HMap :optional {:a Number})
+clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number} :optional {:b Symbol}))
+;=> (HMap :mandatory {:a Number} :optional {:b Symbol})
+clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number} :optional {:b Symbol}))
+;=> (HMap :mandatory {:a Number} :optional {:b Symbol})
+```
+
+`:absent-keys` specifies that specific keys do not appear. This is useful for more accurate types with lookups on absent keys.
+
+The first input below shows we get type `Any` if we lookup a key we don't know any information about. The second input shows `:absent-keys` is used to infer lookups on absent keys as `nil`.
+
+```
+clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :mandatory {}))] 
+                           (:a m)))
+
+;=> Any
+clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :absent-keys #{':a}))] 
+                           (:a m)))
+
+;=> nil
+```
+
+Finally, `:complete` says that there are no further entries in this map. It takes a boolean value, defaulted to `false`.
+
+```
+clojure.core.typed=> (cf (let [m (ann-form {} (HMap :complete? true))] 
+                           (:a m)))
+
+;=> nil
 ```
 
 #### Non-keyword keys
@@ -361,11 +409,6 @@ Literal maps without keyword keys are inferred as `APersistentMap`.
 clojure.core.typed=> (cf {(inc 1) 1})
 [(clojure.lang.APersistentMap clojure.core.typed/AnyInteger (Value 1)) {:then tt, :else ff}]
 ```
-
-
-
-Optional keys can be defined either by constructing a union of map types, or by passing
-the `HMap` type constructor an `:optional` keyword argument with a map of optional keys.
 
 ### Heterogeneous Vectors
 
