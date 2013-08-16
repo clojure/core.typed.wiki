@@ -368,7 +368,7 @@ For example, `(HMap :optional {:a Number, :b Symbol})` is equivalent to:
 
 We use `:optional` often in combination with `:mandatory`:
 
-```
+```clojure
 clojure.core.typed=> (cf {} (HMap :optional {:a Number}))
 ;=> (HMap :optional {:a Number})
 clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number} :optional {:b Symbol}))
