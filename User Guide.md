@@ -152,9 +152,9 @@ to `ann` forms.
 
 ```clojure
 (ns typed.nocheck
-  (:require [clojure.core.typed :refer [ann-nocheck ann check-ns]]))
+  (:require [clojure.core.typed :refer [ann check-ns]]))
 
-(ann ^:nocheck foo [Number -> Number])
+(ann ^:no-check foo [Number -> Number])
 (defn foo [a]
   'a)
 
