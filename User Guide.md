@@ -147,7 +147,7 @@ java.lang.String
 
 ### Unchecked Vars
 
-We can instruct core.typed to ignore certain var definitions by adding `:nocheck` metadata
+We can instruct core.typed to ignore certain var definitions by adding `:no-check` metadata
 to `ann` forms.
 
 ```clojure
@@ -171,9 +171,9 @@ so it would be a warning if the var was only `declare`d.
 
 ```clojure
 (ns clojure.core.typed.test.nocheck
-  (:require [clojure.core.typed :refer [ann-nocheck ann check-ns]]))
+  (:require [clojure.core.typed :refer [ann check-ns]]))
 
-(ann ^:nocheck foo [Number -> Number])
+(ann ^:no-check foo [Number -> Number])
 (defn foo [a]
   'a)
 
