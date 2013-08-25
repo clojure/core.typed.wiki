@@ -306,13 +306,11 @@ Type variables to the left of the type variable being bounded in the same binder
 
 ### Higher-kinded variables
 
-Note: Experimental feature
-
-A type variable can be of a higher-kind.
+A type variable can be bounded by a type of a higher-kind, or higher-rank.
 
 ```clojure
 (def-alias AnyMonad 
-  (TFn [[m :kind (TFn [[x :variance :covariant]] Any)]]
+  (TFn [[m :< (TFn [[x :variance :covariant]] Any)]]
     '{:m-bind (All [x y]
                 [(m x) [x -> (m y)] -> (m y)])
       :m-result (All [x]
