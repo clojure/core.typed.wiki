@@ -105,14 +105,17 @@ without further assistance.
 ## Vars
 
 When core.typed finds a var reference, `def`, `binding`, or some other var-related construct
-that relys on the derefereced value of a var, it requires an expected type.
+that relies on the dereferenced value of a var, it requires an expected type.
 
 ```clojure
 clojure.core.typed=> (declare abc)
 #'clojure.core.typed/abc
 clojure.core.typed=> (cf abc)
-#<AssertionError java.lang.AssertionError: Assert failed: Untyped var reference: clojure.core.typed/abc
-(contains? (clojure.core/deref *var-annotations*) nsym)>
+Type Error (:) Unannotated var clojure.core.typed.test.core/foo
+in: clojure.core.typed.test.core/foo
+
+
+ExceptionInfo Type Checker: Found 1 error  clojure.core/ex-info (core.clj:4327)
 ```
 
 ### Vars in current namespace
@@ -123,7 +126,7 @@ Use `clojure.core.typed/ann` to associate a static type with a var.
 clojure.core.typed=> (cf (ann abc Number))
 [clojure.core.typed/abc java.lang.Number]
 clojure.core.typed=> (cf (def abc 1))
-clojure.lang.Var
+(clojure.lang.Var Number)
 clojure.core.typed=> (cf abc)
 java.lang.Number
 ```
@@ -137,7 +140,11 @@ would in the current namespace (aliases are recognised) to associate it with a s
 
 ```clojure
 clojure.core.typed=> (cf clojure.core/*compile-path*)
-#<AssertionError java.lang.AssertionError: Assert failed: Untyped var reference: clojure.core/*compile-path*
+Type Error (:) Unannotated var clojure.core/*compile-path*
+in: clojure.core/*compile-path*
+
+
+ExceptionInfo Type Checker: Found 1 error  clojure.core/ex-info (core.clj:4327)
 (contains? (clojure.core/deref *var-annotations*) nsym)>
 clojure.core.typed=> (cf (ann clojure.core/*compile-path* String))
 [clojure.core/*compile-path* java.lang.String]
