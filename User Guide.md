@@ -12,7 +12,7 @@ core.typed has a different story to tell:
   - only use the type system where you need it
 - local type inference is used to infer local bindings
   - locals rarely need type annotations
-- with annotations, it can type check normal Clojure code
+- it can type check normal Clojure code, driven by top-level annotations
   - the Clojure you know and love!
 
 If Java has driven you away from types, core.typed could be pleasant surprise.
