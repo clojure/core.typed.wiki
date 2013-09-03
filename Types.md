@@ -337,7 +337,7 @@ The main constructor for heterogeneous maps is the `HMap` constructor.
 
 HMap takes a `:mandatory` keyword argument specifying the entries that always occur in this type. 
 
-```
+```clojure
 clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number}))
 ;=> (HMap :mandatory {:a Number})
 
