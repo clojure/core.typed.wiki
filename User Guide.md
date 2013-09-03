@@ -188,11 +188,13 @@ so it would be a warning if the var was only `declare`d.
 (defn bar [b]
   (+ 2 (foo b)))
 
-;(check-ns)
+;clojure.core.typed.test.nocheck=> (check-ns)
 ; ...
 ; WARNING: Var clojure.core.typed.test.var-usage/foo used without checking definition
 ;=> nil
 ```
+
+Note that [check-ns](http://clojure.github.io/core.typed/#clojure.core.typed/check-ns) must be called at the REPL or in a unit test.
 
 ## Functions
 
@@ -555,4 +557,3 @@ Use `clojure.core.typed/doseq>` instead of `doseq`.
          :when a]
    (inc a))
 ```
-
