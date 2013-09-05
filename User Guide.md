@@ -120,7 +120,7 @@ ExceptionInfo Type Checker: Found 1 error  clojure.core/ex-info (core.clj:4327)
 
 ### Vars in current namespace
 
-Use `clojure.core.typed/ann` to associate a static type with a var.
+Use [clojure.core.typed/ann](http://clojure.github.io/core.typed/) to associate a static type with a var.
 
 ```clojure
 clojure.core.typed=> (cf (ann abc Number))
@@ -135,8 +135,8 @@ java.lang.Number
  
 ### Vars in other namespaces
 
-Sometimes vars from other namespaces need annotation. Just qualify the var as you
-would in the current namespace (aliases are recognised) to associate it with a static type.
+Sometimes vars from other namespaces need annotation. You can annotate them by providing a qualified symbol 
+to `ann` (namespace aliases are not supported).
 
 ```clojure
 clojure.core.typed=> (cf clojure.core/*compile-path*)
@@ -161,7 +161,7 @@ to `ann` forms.
 (ns typed.nocheck
   (:require [clojure.core.typed :refer [ann check-ns]]))
 
-(ann ^:no-check foo [Number -> Number])
+(ann ^:no-check foo (Fn [Number -> Number]))
 (defn foo [a]
   'a)
 
@@ -169,6 +169,8 @@ to `ann` forms.
 (defn bar [b]
   (+ 2 (foo b)))
 ```
+
+Notice we use both the shorthand `[Number -> Number]` and `(Fn [Number -> Number])` to specify a function type. They are equivalent. (See [[ Types ]]).
 
 ### Var Warnings
 
@@ -319,6 +321,7 @@ A type variable can be bounded by a type of a higher-kind, or higher-rank.
 
 ```clojure
 (def-alias AnyMonad 
+  "A monad with bind, result, and optionally zero and plus."
   (TFn [[m :< (TFn [[x :variance :covariant]] Any)]]
     '{:m-bind (All [x y]
                 [(m x) [x -> (m y)] -> (m y)])
