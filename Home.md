@@ -30,6 +30,10 @@ is more appropriate.
 
 - [[Contribution Guide]] - Some suggestions, requirements, and tips for contributors
 
+# Ecosystem
+
+- [[Typed Libraries]] - Community libraries for Typed Clojure
+
 # Design
 
 - [[Multimethods]]
