@@ -31,7 +31,7 @@ Thinking of compile-time and runtime as distinct phases in terms of types often 
 The type system uses types to reason about the runtime behaviour of code, which can
 also include tag invariants.
 
-There are no types in Clojure, only tags. We can also say that Clojure has exactly one type: `Any` (subtype of all types).
+There are no types in Clojure, only tags. We can also say that Clojure has exactly one type: `Any` (the supertype of all types).
 The closest equivalent to types we have
 are ad-hoc comments or doc-strings which describe the input/output behaviour
 of functions.
