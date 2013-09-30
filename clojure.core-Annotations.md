@@ -301,13 +301,14 @@ clojure.core/xml-seq
 This list can be generated using the following (dirty) code:
 
 ```clojure
-(filter #(not (or (@clojure.core.typed.var-env/CLJ-VAR-ANNOTATIONS %)
-                  (not= (get-method clojure.core.typed.check/invoke-special %)
-                        (get-method clojure.core.typed.check/invoke-special nil))))
-        (map #(symbol (str "clojure.core/" (name %)))
-             (map first
-                  (filter (fn [[k v]]
-                            (and (fn? (var-get v))
-                                 (not (:macro (meta v)))))
-                          (ns-publics 'clojure.core)))))
+(->> (ns-publics 'clojure.core)
+     (filter (fn [[k v]]
+               (and (fn? (var-get v))
+                    (not (:macro (meta v))))))
+     (map first)
+     (map #(clojure.lang.Symbol/create "clojure.core" (name %)))
+     (filter #(not (or (@clojure.core.typed.var-env/CLJ-VAR-ANNOTATIONS %)
+                       (not= (get-method clojure.core.typed.check/invoke-special %)
+                             (get-method clojure.core.typed.check/invoke-special nil)))))
+     sort)
 ```
