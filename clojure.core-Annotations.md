@@ -3,16 +3,16 @@
 This is a list of currently unannotated vars in the clojure.core namespace.
 
 ```clojure
-clojure.core/*'
-clojure.core/+'
-clojure.core/-'
+DONE clojure.core/*'
+DONE clojure.core/+'
+DONE clojure.core/-'
 clojure.core/->ArrayChunk
 clojure.core/->Vec
 clojure.core/->VecNode
 clojure.core/->VecSeq
 clojure.core/-cache-protocol-fn
 clojure.core/-reset-methods
-clojure.core//
+DONE (but still generated in this output?) clojure.core//
 clojure.core/accessor
 clojure.core/aclone
 clojure.core/add-classpath
@@ -22,8 +22,8 @@ clojure.core/agent-error
 clojure.core/agent-errors
 clojure.core/aget
 clojure.core/alength
-clojure.core/alias
-clojure.core/all-ns
+DONE clojure.core/alias
+DONE clojure.core/all-ns
 clojure.core/alter
 clojure.core/alter-meta!
 clojure.core/alter-var-root
@@ -69,7 +69,7 @@ clojure.core/chars
 clojure.core/chunk-next
 clojure.core/clear-agent-errors
 clojure.core/clojure-version
-clojure.core/coll?
+DONE clojure.core/coll?
 clojure.core/commute
 clojure.core/comparator
 clojure.core/compare-and-set!
