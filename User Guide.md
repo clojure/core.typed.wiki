@@ -47,7 +47,7 @@ In summary:
 
 ## Why types?
 
-Why use types at all? A static type checker gives earlier and often clearer type errors.
+Why use types at all? Because a static type checker gives earlier and often clearer type errors.
 
 For example, you might observe:
 - fewer "Boolean is not an ISeq" errors without line numbers in production
