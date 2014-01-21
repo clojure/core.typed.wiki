@@ -3,14 +3,26 @@
 This is a list of currently unannotated vars in the clojure.core namespace.
 
 ```clojure
+clojure.core/*1
 clojure.core/*2
 clojure.core/*3
+clojure.core/*agent*
+clojure.core/*allow-unresolved-vars*
+clojure.core/*assert*
+clojure.core/*data-readers*
+clojure.core/*default-data-reader-fn*
+clojure.core/*e
+clojure.core/*fn-loader*
+clojure.core/*math-context*
+clojure.core/*source-path*
+clojure.core/*use-context-classloader*
 clojure.core/->ArrayChunk
 clojure.core/->Vec
 clojure.core/->VecNode
 clojure.core/->VecSeq
 clojure.core/-cache-protocol-fn
 clojure.core/-reset-methods
+clojure.core/EMPTY-NODE
 clojure.core/accessor
 clojure.core/add-classpath
 clojure.core/ancestors
@@ -38,6 +50,7 @@ clojure.core/chunk-next
 clojure.core/conj!
 clojure.core/counted?
 clojure.core/decimal?
+clojure.core/default-data-readers
 clojure.core/denominator
 clojure.core/descendants
 clojure.core/disj!
@@ -68,6 +81,7 @@ clojure.core/juxt
 clojure.core/keep
 clojure.core/keep-indexed
 clojure.core/line-seq
+clojure.core/load-file
 clojure.core/load-string
 clojure.core/loaded-libs
 clojure.core/long-array
@@ -93,6 +107,8 @@ clojure.core/partition-by
 clojure.core/persistent!
 clojure.core/pop!
 clojure.core/prefers
+clojure.core/print-dup
+clojure.core/print-method
 clojure.core/quot
 clojure.core/rand-nth
 clojure.core/ratio?
@@ -148,6 +164,8 @@ clojure.core/unchecked-short
 clojure.core/unchecked-subtract
 clojure.core/unchecked-subtract-int
 clojure.core/underive
+clojure.core/unquote
+clojure.core/unquote-splicing
 clojure.core/update-in
 clojure.core/use
 clojure.core/var-get
@@ -163,8 +181,7 @@ This list can be generated using the following (dirty) code:
 ```clojure
 (->> (ns-publics 'clojure.core)
      (filter (fn [[k v]]
-               (and (fn? (var-get v))
-                    (not (:macro (meta v))))))
+               (not (:macro (meta v)))))
      (map first)
      (map #(clojure.lang.Symbol/create "clojure.core" (name %)))
      (filter #(not (or (@clojure.core.typed.var-env/CLJ-VAR-ANNOTATIONS %)
