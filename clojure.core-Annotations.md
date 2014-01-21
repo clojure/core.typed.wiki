@@ -200,5 +200,7 @@ This list can be generated using the following (dirty) code:
      (filter #(not (or (@clojure.core.typed.var-env/CLJ-VAR-ANNOTATIONS %)
                        (not= (get-method clojure.core.typed.check/invoke-special %)
                              (get-method clojure.core.typed.check/invoke-special nil)))))
-     sort)
+     sort
+     ; print 1 per line
+     #_((fn [a] (doseq [s a] (prn s))))))
 ```
