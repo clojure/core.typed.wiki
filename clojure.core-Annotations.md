@@ -202,5 +202,5 @@ This list can be generated using the following (dirty) code:
                              (get-method clojure.core.typed.check/invoke-special nil)))))
      sort
      ; print 1 per line
-     #_((fn [a] (doseq [s a] (prn s))))))
+     #_((fn [a] (doseq [s a] (prn s)))))
 ```
