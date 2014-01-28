@@ -143,7 +143,7 @@ We can also specify mandatory keyword parameters:
 (Fn [Any & {} :mandatory {:a Number} -> Any])
 ```
 
-is the same function, except the keyword argumetn `:a` now must be present when calling.
+is the same function, except the keyword argument `:a` now must be present when calling.
 
 We can express finer grained invariants by combining keyword types and ordered
 function intersection types:
