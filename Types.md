@@ -353,18 +353,7 @@ clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number}))
 ;=> (HMap :mandatory {:a Number})
 ```
 
-`:optional` keys specify entries that may or may not occur. We also introduce `:absent-keys`, which specifies a set of keyword entries which do not occur. 
-
-Both of these options are related. Think of `:optional` as a shorthand for a union of HMaps with `:mandatory` and `:absent-keys` options.
-
-For example, `(HMap :optional {:a Number, :b Symbol})` is equivalent to:
-
-```clojure
-(U (HMap :mandatory {:a Number, :b Symbol})
-   (HMap :mandatory {:a Number} :absent-keys #{:a})
-   (HMap :mandatory {:b Number} :absent-keys #{:b})
-   (HMap :absent-keys #{:a :b}))
-```
+`:optional` keys specify entries that may or may not occur. If the entry does occur, the respective value is of the type specified in the `:optional` map.
 
 We use `:optional` often in combination with `:mandatory`:
 
@@ -377,27 +366,25 @@ clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number} :optional {:b Symbo
 ;=> (HMap :mandatory {:a Number} :optional {:b Symbol})
 ```
 
-`:absent-keys` specifies that specific keys do not appear. This is useful for more accurate types with lookups on absent keys.
+`:absent-keys` declares a set of specific keys do not appear. This is useful for more accurate types with lookups on absent keys.
 
 The first input below shows we get type `Any` if we lookup a key we don't know any information about. The second input shows `:absent-keys` is used to infer lookups on absent keys as `nil`.
 
-```
+```clojure
 clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :mandatory {}))] 
                            (:a m)))
-
 ;=> Any
+
 clojure.core.typed=> (cf (let [m (ann-form {:a 1} (HMap :absent-keys #{:a}))] 
                            (:a m)))
-
 ;=> nil
 ```
 
 Finally, `:complete?` says that there are no further entries in this map. It takes a boolean value, defaulted to `false`.
 
-```
+```clojure
 clojure.core.typed=> (cf (let [m (ann-form {} (HMap :complete? true))] 
                            (:a m)))
-
 ;=> nil
 ```
 
