@@ -422,12 +422,12 @@ The symbol is scoped to represent the entire type in the type argument.
 ;           :then {:op :nil}
 ;           :else {:op :false}}
 (Rec [x] 
-     (U (HMap {:op (Value :if)
-               :test x
-               :then x
-               :else x})
-        (HMap {:op (Value :var)
-               :var clojure.lang.Var})
-        (HMap {:op (Value :nil)})
-        (HMap {:op (Value :false)})))))
+     (U '{:op (Value :if)
+          :test x
+          :then x
+          :else x}
+        '{:op (Value :var)
+          :var clojure.lang.Var}
+        '{:op (Value :nil)}
+        '{:op (Value :false)}))))
 ```
