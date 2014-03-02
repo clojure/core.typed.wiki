@@ -131,7 +131,7 @@ Keyword parameters are specified using `&` after the fixed domain.
 eg.
 
 ```clojure
-(Fn [Any & {:a Number} -> Any])
+(Fn [Any & :optional {:a Number} -> Any])
 ```
 
 is a function that takes a fixed parameter and an optional keyword argument `:a`, of 
@@ -140,7 +140,7 @@ type `Number`.
 We can also specify mandatory keyword parameters:
 
 ```clojure
-(Fn [Any & {} :mandatory {:a Number} -> Any])
+(Fn [Any & :mandatory {:a Number} -> Any])
 ```
 
 is the same function, except the keyword argument `:a` now must be present when calling.
@@ -149,8 +149,8 @@ We can express finer grained invariants by combining keyword types and ordered
 function intersection types:
 
 ```clojure
-(Fn [Any & {} :mandatory {:a Number :b Number} -> Number]
-    [Any & {:a Number :b Number} -> Any])
+(Fn [Any & :mandatory {:a Number :b Number} -> Number]
+    [Any & :optional {:a Number :b Number} -> Any])
 ```
 
 This function type returns a `Number` if provided both `:a` and `:b` parameters,
