@@ -33,6 +33,7 @@ is more appropriate.
 # Ecosystem
 
 - [[Typed Libraries]] - Community libraries for Typed Clojure
+- [[Editor Integration]] - Extensions for Typed Clojure
 
 # Design
 
