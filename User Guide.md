@@ -202,22 +202,22 @@ Note that [check-ns](http://clojure.github.io/core.typed/#clojure.core.typed/che
 
 There are several ways to annotate a function type.
 
-### Partial annotation with `fn>`
+### Partial annotation with `clojure.core.typed/fn`
 
-To annotate just the arguments of a `fn`, use the `fn>` wrapper. It is exactly like `fn`,
-except each argument is wrapped in a vector which includes its static type.
+To annotate just the arguments of a `fn`, use the `clojure.core.typed/fn` macro,
+which accepts optional annotations for the parameters and return type of the function.
 
 ```clojure
-clojure.core.typed=> (cf (fn> [a :- Number] (+ a 1)))
+clojure.core.typed=> (cf (fn [a :- Number] (+ a 1)))
 [(Fn [java.lang.Number -> java.lang.Number]) {:then tt, :else ff}]
 ```
 
 All the usual destructuring is supported.
 
 ```clojure
-clojure.core.typed=> (cf (fn> [{:keys [a b c]} :- '{:a Number :b Long :c Double}]
+clojure.core.typed=> (cf (fn [{:keys [a b c]} :- '{:a Num, :b Long, :c Double}]
                            [a b c]))
-[(Fn ['{:a java.lang.Number, :b java.lang.Long, :c java.lang.Double} -> '[java.lang.Number java.lang.Long java.lang.Double]]) 
+[['{:a Num, :b Long, :c Double} -> '[Num Long Double]]
  {:then tt, :else ff}]
 ```
 
@@ -235,14 +235,15 @@ clojure.core.typed=> (cf (ann-form #(inc %)
 This way, you can also assign anonymous functions ordered intersection function types.
 
 ```clojure
-clojure.core.typed=> (cf (fn [a]
-                           (cond
-                             (number? a) 1
-                             (symbol? a) 'a))
-                         (Fn [Number -> Number]
-                             [Symbol -> Symbol]))
-(Fn [java.lang.Number -> java.lang.Number] 
-    [clojure.lang.Symbol -> clojure.lang.Symbol])
+clojure.core.typed=> (cf (ann-form
+                           (fn [a]
+                             (cond
+                               (number? a) 1
+                               (symbol? a) 'a))
+                           (Fn [Num -> Num]
+                               [Sym -> Sym])))
+(Fn [Num -> Num] 
+    [Sym -> Sym])
 ```
 
 ----------------
@@ -281,7 +282,7 @@ We use local type inference to infer type variable types based on how they are u
 ```
 
 In the above example, we infer `x` to be `Keyword`, and instantiate the polymorphic
-type as `[Keyword -> Keyword]`.
+type as `[Kw -> Kw]`.
 
 ### Bounds
 
@@ -320,7 +321,7 @@ Type variables to the left of the type variable being bounded in the same binder
 A type variable can be bounded by a type of a higher-kind, or higher-rank.
 
 ```clojure
-(def-alias AnyMonad 
+(defalias AnyMonad 
   "A monad with bind, result, and optionally zero and plus."
   (TFn [[m :&lt; (TFn [[x :variance :covariant]] Any)]]
     '{:m-bind (All [x y]
@@ -355,7 +356,7 @@ clojure.core.typed=> (cf (let [a (ann-form 1 Any)]
                            (cond
                              (symbol? a) a
                              (number? a) a)))
-(U clojure.lang.Symbol java.lang.Number nil)
+(U Sym Num nil)
 ```
 
 ## Filters
@@ -430,13 +431,13 @@ A very common place for a latent filters are in the types for predicates.
 The type for `symbol?`, is
 
 ```clojure
-[Any -> Boolean :filters {:then (is Symbol 0), :else (! Symbol 0)}]
+[Any -> Boolean :filters {:then (is Sym 0), :else (! Sym 0)}]
 ```
 
 First, notice that latent type predicates can also take an integer as an identifier.
 The `0` represents the first argument of the function the latent filter set is attached to.
 
-So the latent `then` filter `(is Symbol 0)` says the first argument to `symbol?` is of type `Symbol`
+So the latent `then` filter `(is Sym 0)` says the first argument to `symbol?` is of type `Sym`
 if the whole expression is a true value. To retrieve a non-latent filter, the `0` is instantiated to 
 the appropriate local binding.
 
@@ -449,14 +450,14 @@ clojure.core.typed=> (cf (let [a (ann-form 1 Any)]
                            (print-filterset "symbol filters" 
                              (symbol? a))))
 "symbol filters"
-{:then (is clojure.lang.Symbol a), :else (! clojure.lang.Symbol a)}
+{:then (is Sym a), :else (! Sym a)}
 empty-object
 Flow tt
 boolean
 ```
 
 By printing the filter set of `(symbol? a)` we can see this in work, which
-has a non-latent filter set of `{:then (is clojure.lang.Symbol a), :else (! clojure.lang.Symbol a)}`.
+has a non-latent filter set of `{:then (is Sym a), :else (! Sym a)}`.
 
 ### Paths and Objects
 
@@ -537,26 +538,27 @@ clojure.core.typed=> (cf (ann-form (fn a [n] (+ (a 1) n))
 
 ## for
 
-Use `clojure.core.typed/for>` instead of `for`. 
+Use `clojure.core.typed/for` instead of `for`. 
 
-`for>` requires annotations for the return type of the body
-of the for, and the left hand side of each binding form.
+`for` uses annotations to check the parameter and return types of
+the expression. If omitted, they default to `Any`.
 
 ```clojure
-(for> :- Number
-      [a :- (U nil AnyInteger) [1 nil 2 3],
-       :when a]
+(for [a :- (U nil Int) [1 nil 2 3]
+      :when a] 
+  :- Num
   (inc a))
 ```
 
 ## doseq
 
-Use `clojure.core.typed/doseq>` instead of `doseq`. 
+Use `clojure.core.typed/doseq` instead of `doseq`. 
 
-`doseq>` requires annotations for the left hand side of each binding form.
+`doseq` uses annotations to infer the parameter types of the expression.
+If omitted, they default to `Any`
 
 ```clojure
-(doseq> [a :- (U nil AnyInteger) [1 nil 2 3],
-         :when a]
-   (inc a))
+(doseq [a :- (U nil Int) [1 nil 2 3],
+        :when a]
+  (inc a))
 ```

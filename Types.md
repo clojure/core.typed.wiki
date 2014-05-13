@@ -43,73 +43,74 @@ In this case, the ordered intersection type acts as a simple overloading on arit
 Finer invariants can be expressed by specifying multiple arities of the same arity:
 
 ```clojure
-(Fn [Symbol -> Number]
-    [Number -> Symbol])
+(Fn [Sym -> Num]
+    [Num -> Sym])
 ```
 
-This function returns a `Number` if passed a `Symbol`, and returns a `Symbol` if passed a `Number`.
+This function returns a [Num](http://clojure.github.io/core.typed/#clojure.core.typed/Num) if passed a [Sym](http://clojure.github.io/core.typed/#clojure.core.typed/Sym), and returns a `Sym` if passed a `Num`.
 
 The exact return type for a function application expression involving multiple arities
 is chosen by matching the actual types provided with each arities, top-to-bottom 
 (this explains why our functions are "ordered" intersections).
 In this case, each arity is disjoint because no combination of arguments could
 potentially trigger both arities. More concretely, there is no type that is both
-a `Symbol` and a `Number`, so at most one arity triggers for any given arguments.
+a `Sym` and a `Num`, so at most one arity triggers for any given arguments.
 
 Overlapping arities hints at the power of ordered intersections.
 
 ```clojure
-(Fn [Long -> Symbol]
-    [Number -> Keyword])
+(Fn [Long -> Sym]
+    [Num -> Kw])
 ```
 
-This type always returns a `Symbol` for `Long` arguments.
+This type always returns a `Sym` for `Long` arguments.
 
 Beware, swapping the arities produces different results!
 
 ```clojure
-(Fn [Number -> Keyword]
-    [Long -> Symbol])
+(Fn [Num -> Kw]
+    [Long -> Sym])
 ```
 
-The first arity always "wins" because `Number` is strictly more general than `Long`.
+The first arity always "wins" because `Num` is strictly more general than `Long`.
 Arities are usually ordered from more-specific parameters to less-specific parameters.
 
 What about arities that have partially overlapping parameters?
 Consider:
 
 ```clojure
-(Fn [Long Any -> Keyword]
-    [Any Number -> Symbol])
+(Fn [Long Any -> Kw]
+    [Any Num -> Sym])
 ```
 
-Calling with `Long` `Long` arguments gives `Keyword`, and `Number` `Long` gives `Symbol`.
+Calling with [Long](http://docs.oracle.com/javase/7/docs/api/java/lang/Long.html) `Long` arguments gives [Kw](http://clojure.github.io/core.typed/#clojure.core.typed/Kw), 
+and [Num](http://clojure.github.io/core.typed/#clojure.core.typed/Num) `Long` gives [Sym](http://clojure.github.io/core.typed/#clojure.core.typed/Sym).
 
 Flipping the arities gives different results:
 
 ```clojure
-(Fn [Any Number -> Symbol]
-    [Long Any -> Keyword])
+(Fn [Any Num -> Sym]
+    [Long Any -> Kw])
 ```
 
-Now `Long` `Long` gives `Symbol`, and `Number` `Long` gives `Symbol`.
+Now `Long` `Long` gives `Sym`, and `Num` `Long` gives `Sym`.
 Partially overlapping arities can be tricky and can unexpectedly trigger earlier arities,
 so care must be taken here.
 
 Finally, a common idiom is to provide a base arity, which has arguments at least as general
 as the ones above it.
 
-For example, we might want our function of type `(Fn [Long -> Symbol] [Number -> Keyword])` to handle the case where
-the argument is *either* a `Long` or a `Number`.
-We can express this by using a union (to express a least-upper-bound of `Long` and `Number`).
+For example, we might want our function of type `(Fn [Long -> Sym] [Num -> Kw])` to handle the case where
+the argument is *either* a `Long` or a `Num`.
+We can express this by using a union (to express a least-upper-bound of `Long` and `Num`).
 
 ```clojure
-(Fn [Long -> Symbol]
-    [Number -> Keyword]
-    [(U Long Number) -> (U Symbol Keyword)])
+(Fn [Long -> Sym]
+    [Num -> Kw]
+    [(U Long Num) -> (U Sym Kw)])
 ```
 
-Note the result type is sufficiently general to show the result type is either a `Symbol` or `Keyword`.
+Note the result type is sufficiently general to show the result type is either a `Sym` or `Kw`.
 
 #### Rest parameters
 
@@ -118,11 +119,11 @@ Rest parameters are specified using a `*`.
 eg.
 
 ```clojure
-(Fn [Any Number * -> Any])
+(Fn [Any Num * -> Any])
 ```
 
 is a function taking at least one parameter, and any number of parameters after it
-of type `Number`.
+of type `Num`.
 
 #### Keyword parameters
 
@@ -131,16 +132,16 @@ Keyword parameters are specified using `&` after the fixed domain.
 eg.
 
 ```clojure
-(Fn [Any & :optional {:a Number} -> Any])
+(Fn [Any & :optional {:a Num} -> Any])
 ```
 
 is a function that takes a fixed parameter and an optional keyword argument `:a`, of 
-type `Number`.
+type `Num`.
 
 We can also specify mandatory keyword parameters:
 
 ```clojure
-(Fn [Any & :mandatory {:a Number} -> Any])
+(Fn [Any & :mandatory {:a Num} -> Any])
 ```
 
 is the same function, except the keyword argument `:a` now must be present when calling.
@@ -149,11 +150,11 @@ We can express finer grained invariants by combining keyword types and ordered
 function intersection types:
 
 ```clojure
-(Fn [Any & :mandatory {:a Number :b Number} -> Number]
-    [Any & :optional {:a Number :b Number} -> Any])
+(Fn [Any & :mandatory {:a Num :b Num} -> Num]
+    [Any & :optional {:a Num :b Num} -> Any])
 ```
 
-This function type returns a `Number` if provided both `:a` and `:b` parameters,
+This function type returns a `Num` if provided both `:a` and `:b` parameters,
 otherwise returns `Any` if some other combination of `:a` and `:b` is provided.
 
 ### Java Classes
@@ -189,77 +190,88 @@ clojure.core.typed=> (cf :a clojure.lang.Keyword)
 clojure.lang.Keyword
 ```
 
+The aliases [Sym](http://clojure.github.io/core.typed/#clojure.core.typed/Sym) and [Kw](http://clojure.github.io/core.typed/#clojure.core.typed/Kw) are shorthands for these types.
+
 ### Seqables
 
-Seqables extend `(Seqable a)`, which is covariant in its argument.
+Seqables extend [(Seqable a)](http://clojure.github.io/core.typed/#clojure.core.typed/Seqable), which is covariant in its argument.
 Types that extend `(Seqable a`) are capable of creating a sequence
-(aka. an `(ISeq a)`)  representation of itself via functions like `seq`.
+(aka. an [(ISeq a)](http://clojure.github.io/core.typed/#clojure.core.typed/Seq))  representation of itself via functions like `seq`.
 
 ```clojure
-clojure.core.typed=> (cf {'a 2 'b 3} (Seqable (IMapEntry Symbol Number)))
-(clojure.lang.Seqable (clojure.lang.IMapEntry clojure.lang.Symbol java.lang.Number))
-clojure.core.typed=> (cf [1 2 3] (Seqable Number))
-(clojure.lang.Seqable java.lang.Number)
-clojure.core.typed=> (cf '#{a b c} (Seqable Symbol))
-(clojure.lang.Seqable clojure.lang.Symbol)
+clojure.core.typed=> (cf {'a 2 'b 3} (Seqable '[Sym Num])
+(Seqable '[Sym Num]))
+clojure.core.typed=> (cf [1 2 3] (Seqable Num))
+(Seqable Num)
+clojure.core.typed=> (cf '#{a b c} (Seqable Sym))
+(Seqable Sym)
 ```
 
 ### Seqs
 
-Seqs extend `(ISeq a)`, which is covariant in its argument.
+Seqs extend [(Seq a)](http://clojure.github.io/core.typed/#clojure.core.typed/Seq), which is covariant in its argument.
 
 ```clojure
-clojure.core.typed=> (cf (seq [1 2]) (ISeq Number))
-(clojure.lang.ISeq java.lang.Number)
+clojure.core.typed=> (cf (seq [1 2]))
+(Seq Num)
 ```
 
 ### Lists
 
-Lists extend `(IPersistentList a)`, which is covariant in its argument.
+Lists extend [(List a)](http://clojure.github.io/core.typed/#clojure.core.typed/List), which is covariant in its argument.
 
 ```clojure
-clojure.core.typed=> (cf '(1 2) (IPersistentList Number))
-(clojure.lang.IPersistentList java.lang.Number)
+clojure.core.typed=> (cf '(1 2))
+(List Num)
 ```
 
 ### Vectors
 
-Vectors extend `(IPersistentVector a)`, which is covariant in its argument.
+Vectors extend [(Vec a)](http://clojure.github.io/core.typed/#clojure.core.typed/Vec), which is covariant in its argument.
 
 ```clojure
-clojure.core.typed=> (cf [1 2] (IPersistentVector Number))
-(clojure.lang.IPersistentVector java.lang.Number)
+clojure.core.typed=> (cf [1 2])
+(Vec Number)
 ```
 
 ### Maps
 
-Maps extend `(IPersistentMap a b)`, which is covariant in both its arguments.
+Maps extend [(Map a b)](http://clojure.github.io/core.typed/#clojure.core.typed/Map), which is covariant in both its arguments.
 
 ```clojure
-clojure.core.typed=> (cf {'a 1 'b 3} (IPersistentMap Symbol Long))
-(clojure.lang.IPersistentMap clojure.lang.Symbol java.lang.Long)
+clojure.core.typed=> (cf {'a 1 'b 3})
+(Map Sym Long)
 ```
 
 ### Sets
 
-Sets extend `(IPersistentSet a)`, which is covariant in its argument.
+Sets extend [(Set a)](http://clojure.github.io/core.typed/#clojure.core.typed/Set), which is covariant in its argument.
 
 ```clojure
-clojure.core.typed=> (cf #{1 2 3} (IPersistentSet Number))
-(clojure.lang.IPersistentSet java.lang.Number)
+clojure.core.typed=> (cf #{1 2 3})
+(Set Number) 
 ```
 
 ### Atoms
 
-An Atom of type `(Atom w r)` can accept values of type `w` and provide values of type `r`.
+An Atom of type [(Atom2 w r)](http://clojure.github.io/core.typed/#clojure.core.typed/Atom2) can accept values of type `w` and provide values of type `r`.
 It is contravariant in `w` and covariant in `r`.
 
-Usually `w` and `r` are identical, so an alias `(clojure.core.typed/Atom1 wr)` is provided,
-which is equivalent to `(Atom wr wr)`.
+Usually `w` and `r` are identical, so an alias [(Atom1 wr)](http://clojure.github.io/core.typed/#clojure.core.typed/Atom1) is provided,
+which is equivalent to `(Atom2 wr wr)`.
+
+core.typed isn't smart enough to infer mutable types like atoms without annotations.
 
 ```clojure
-clojure.core.typed=> (cf (atom {}) (Atom1 (IPersistentMap Symbol Number)))
-(clojure.core.typed/Atom1 (clojure.lang.IPersistentMap clojure.lang.Symbol java.lang.Number))
+clojure.core.typed=> (cf (atom {}) (Atom1 (Map Sym Num)))
+(Atom1 (Map Sym Num))
+```
+
+The helper macro [atom>](http://clojure.github.io/core.typed/#clojure.core.typed/atom>) makes this a little nicer.
+
+```clojure
+clojure.core.typed=> (cf (atom> (Map Sym Num) {}))
+(Atom1 (Map Sym Num))
 ```
 
 ## Type Grammar
@@ -278,13 +290,13 @@ Type :=  nil | true | false
      |   (All [Symbol+] Type)
      |   (All [Symbol* Symbol ...] Type)
      ; HMap syntax
-     |   (HMap :mandatory {Keyword Type*} 
-               :optional {Keyword Type*}
-               :absent-keys #{Keyword*}
+     |   (HMap :mandatory {LiteralKeyword Type*} 
+               :optional {LiteralKeyword Type*}
+               :absent-keys #{LiteralKeyword*}
                :complete? Boolean)        ;eg (HMap :mandatory {:a (Value 1), :b nil})
      ; Mandatory, non-complete HMap syntax
      |   '{Keyword Type*}              ;eg '{:a (Value 1), :b nil}
-     |   (Vector* Type*)
+     |   (HVec [Type*])
      |   '[Type*]
      |   (Seq* Type*)
      |   (List* Type*)
@@ -338,19 +350,19 @@ The main constructor for heterogeneous maps is the `HMap` constructor.
 HMap takes a `:mandatory` keyword argument specifying the entries that always occur in this type. 
 
 ```clojure
-clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number}))
-;=> (HMap :mandatory {:a Number})
+clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Num}))
+;=> (HMap :mandatory {:a Num})
 
-clojure.core.typed=> (cf {} (HMap :mandatory {:a Number}))
-;Type Error (clojure.core.typed:1:30) Expected type: (HMap :mandatory {:a java.lang.Number})
+clojure.core.typed=> (cf {} (HMap :mandatory {:a Num}))
+;Type Error (clojure.core.typed:1:30) Expected type: (HMap :mandatory {:a Num})
 ;Actual: (HMap :mandatory {} :complete? true)
 ```
 
 We can forget extra keys with just `:mandatory` (because `:complete?` defaults to `false`).
 
 ```clojure
-clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number}))
-;=> (HMap :mandatory {:a Number})
+clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Num}))
+;=> (HMap :mandatory {:a Num})
 ```
 
 `:optional` keys specify entries that may or may not occur. If the entry does occur, the respective value is of the type specified in the `:optional` map.
@@ -358,12 +370,12 @@ clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number}))
 We use `:optional` often in combination with `:mandatory`:
 
 ```clojure
-clojure.core.typed=> (cf {} (HMap :optional {:a Number}))
-;=> (HMap :optional {:a Number})
-clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Number} :optional {:b Symbol}))
-;=> (HMap :mandatory {:a Number} :optional {:b Symbol})
-clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Number} :optional {:b Symbol}))
-;=> (HMap :mandatory {:a Number} :optional {:b Symbol})
+clojure.core.typed=> (cf {} (HMap :optional {:a Num}))
+;=> (HMap :optional {:a Num})
+clojure.core.typed=> (cf {:a 1 :b 'a} (HMap :mandatory {:a Num} :optional {:b Symbol}))
+;=> (HMap :mandatory {:a Num} :optional {:b Symbol})
+clojure.core.typed=> (cf {:a 1} (HMap :mandatory {:a Num} :optional {:b Symbol}))
+;=> (HMap :mandatory {:a Num} :optional {:b Symbol})
 ```
 
 `:absent-keys` declares a set of specific keys do not appear. This is useful for more accurate types with lookups on absent keys.
@@ -397,10 +409,29 @@ clojure.core.typed=> (cf {(inc 1) 1})
 [(clojure.lang.APersistentMap clojure.core.typed/AnyInteger (Value 1)) {:then tt, :else ff}]
 ```
 
+### Heterogeneous Sequentials
+
+A `HSequential` is an immutable heterogeneous collection that satisfies [(Coll a)](http://clojure.github.io/core.typed/#clojure.core.typed/Coll)
+and `clojure.lang.Sequential`.
+
+`(HSequential [Num Sym])` represents a collection of count 2 like `[1 'a]` or `'(1 a)`.
+
+Rest and dotted rest arguments are supported with similar syntax to `Fn`.
+
+eg. `(HSequential [Num Sym *])`
+    `(HSequential [Num b ... b])` 
+
 ### Heterogeneous Vectors
 
-`(Vector* (Value 1) (Value 2))` is a IPersistentVector of length 2, essentially 
+`(HVec [(Value 1) (Value 2)])` is a [Vec](http://clojure.github.io/core.typed/#clojure.core.typed/Vec) of count 2, essentially 
 representing the value `[1 2]`. The type `'[(Value 1) (Value 2)]` is identical.
+
+`HVec`s are subtypes of `HSequential`s.
+
+Rest and dotted rest arguments are supported with similar syntax to `Fn`.
+
+eg. `(HVec [Num Sym *])`
+    `(HVec [Num b ... b])` 
 
 ### Polymorphism
 
