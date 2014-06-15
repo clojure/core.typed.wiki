@@ -7,15 +7,11 @@ H = hard
 * E Annotate more vars in `clojure.core`, and core Clojure namespaces.
 * E Test that all types of destructuring work
 * E Encode which types are safe to coerce to a primitive type, and vice versa
-* E Use custom exceptions for subtyping and inference errors. (Like Typed Racket)
-  - Currently just throws an exception
-  - There are a few places that need to catch specifically a subtyping exception, and throw other kinds
 * M Eliminate `App` type (`TApp` replaces all usages)
 * M Make `RClass`'s first class type constructors (like Haskell type constructors)
   - eg. `Seqable` instead of `(TFn [[x :variance :covariant]] (Seqable x))`
 * E Devise better syntax for `TFn`'s (type constructors/functions)
-* E Better syntax for `fn>` (anonymous functions with inferred ranges)
-* E Support `pfn>` (polymorphic anonymous functions)
+* E Support `pfn` (polymorphic anonymous functions)
   - Very little to do IIRC, mostly all there.
 * M-H Figure out how to merge several `CountRange`'s in an intersection
   - eg. `(I (CountRange 1 5) (CountRange 2 4)) => (CountRange 2 4)`
@@ -32,7 +28,3 @@ H = hard
   - eg. `(loop [a 1] ...)`, `a` should be generalised to `AnyInteger` or `Number` instead of the singleton `1`.
 * E Ensure that annotations given to Java fields and methods are the same or more specific than the actual Java static type
   - Just need to compare actual type with assumed type via subtyping.
-* E Should var annotations be metadata?
-  - I like having full control over my annotations.
-  - I want to know when they change.
-  - Maybe put the type in metadata, but only use the the type in the atoms.
