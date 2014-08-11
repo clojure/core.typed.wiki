@@ -199,7 +199,7 @@ Types that extend `(Seqable a`) are capable of creating a sequence
 (aka. an [(ISeq a)](http://clojure.github.io/core.typed/#clojure.core.typed/Seq))  representation of itself via functions like `seq`.
 
 ```clojure
-clojure.core.typed=> (cf {'a 2 'b 3} (Seqable '[Sym Num])
+clojure.core.typed=> (cf {'a 2 'b 3} (Seqable '[Sym Num]))
 (Seqable '[Sym Num]))
 clojure.core.typed=> (cf [1 2 3] (Seqable Num))
 (Seqable Num)
