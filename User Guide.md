@@ -516,13 +516,13 @@ of several core forms.
 
 ## loop
 
-Usages of `loop` should be replaced with `clojure.core.typed/loop>`.
+Usages of `loop` should be replaced with `clojure.core.typed/loop`.
 
 The syntax is identical except each loop variable requires a type annotation.
 
 ```clojure
-(loop> [a :- Number 1,
-        b :- (U nil Number) nil]
+(loop [a :- Number, 1
+       b :- (U nil Number), nil]
   ...)
 ```
 
