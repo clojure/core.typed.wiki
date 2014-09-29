@@ -1,10 +1,10 @@
 core.typed is an optional type system for Clojure. If you are interested in how core.typed
 can help you verify your programs as correct, read on.
 
-## "I use Clojure to avoid types!"
+## “I use Clojure to avoid types!”
 
 Many programmers use Clojure as relief from popular typed languages such as Java or C#.
-Java's verbosity and redundant type annotations help make the move to Clojure feel liberating
+Java’s verbosity and redundant type annotations help make the move to Clojure feel liberating
 and enjoyable: so why go back to types?
 
 core.typed has a different story to tell:
@@ -21,9 +21,9 @@ It might even become one of your go-to tools for code verification in Clojure.
 ## What are types?
 
 This is a good question, especially in the context of a dynamically-typed (DT) language
-where we don't have "types".
+where we don’t have “types”.
 
-We use the term "type" to mean static type and "tag" for runtime tags.
+We use the term “type” to mean static type and “tag” for runtime tags.
 Types only exist at compile time and are used by the static type system to model runtime
 invariants and properties.
 
@@ -50,8 +50,8 @@ In summary:
 The appeal of a static type checker begins with earlier and clearer type errors.
 
 For example, you might observe:
-- fewer "Boolean is not an ISeq" errors without line numbers in production
-- more "Cannot pass Boolean to second argument of map" with line numbers at compile time in development.
+- fewer “Boolean is not an ISeq” errors without line numbers in production
+- more “Cannot pass Boolean to second argument of map” with line numbers at compile time in development.
 
 Types, when coupled with an appropriate doc-string, are excellent machine checkable documentation.
 They never go out of date, and are often invaluable as a quick reminder of what a function does.
@@ -67,7 +67,7 @@ Use as many verification techniques as you can: core.typed works great coupled w
 generative testing.
 
 Clojure simply is not built with static typing in mind. It is impractical to expect core.typed alone
-to prevent as many user errors as say Haskell's type system: core.typed either needs to choose some
+to prevent as many user errors as say Haskell’s type system: core.typed either needs to choose some
 subset of Clojure optimised for user error prevention, or attempt to check all Clojure code
 while making some compromises (it does the latter).
 
@@ -76,7 +76,7 @@ The problem is some Clojure idioms are so flexible it is often impossible to dis
 between intended and unintended usage.
 
 A small example: `map` accepts either `nil` or a `Seqable` as a second argument. It is perfectly
-valid to provide an argument that is always `nil`, but it's probably not what the user intended.
+valid to provide an argument that is always `nil`, but it’s probably not what the user intended.
 
 So for best results, couple core.typed with all the usual testing/verification techniques.
 
@@ -223,8 +223,8 @@ clojure.core.typed=> (cf (fn [{:keys [a b c]} :- '{:a Num, :b Long, :c Double}]
 
 ### Full annotation with `ann-form`
 
-Often it is more useful to provide a full function type as a `fn`'s annotation. This
-especially works well with Clojure's anonymous function syntax.
+Often it is more useful to provide a full function type as a `fn`’s annotation. This
+especially works well with Clojure’s anonymous function syntax.
 
 ```clojure
 clojure.core.typed=> (cf (ann-form #(inc %)
@@ -313,7 +313,7 @@ The type of an identity function that only accepts `Number`s can be written:
 Bounds do not seem as useful in core.typed as languages like Java or Scala.
 Often, combinations of ordered function intersections and unions are more useful.
 
-Bounds are also recursive: a bound can refer to the variable it's bounding.
+Bounds are also recursive: a bound can refer to the variable it’s bounding.
 Type variables to the left of the type variable being bounded in the same binder are in scope in a bound.
 
 ### Higher-kinded variables
@@ -511,7 +511,7 @@ The types for Java interface method are inferred from their corresponding Java t
 
 # Typed Wrapper Macros
 
-Due to limitations in core.typed's inference, we require using "typed" versions
+Due to limitations in core.typed’s inference, we require using “typed” versions
 of several core forms.
 
 ## loop
@@ -526,9 +526,9 @@ The syntax is identical except each loop variable requires a type annotation.
   ...)
 ```
 
-## Named fn's
+## Named `fn`s
 
-Named `fn`'s require full annotation for accurate recursive calls inside the `fn` body.
+Named `fn`s require full annotation for accurate recursive calls inside the `fn` body.
 
 ```clojure
 clojure.core.typed=> (cf (ann-form (fn a [n] (+ (a 1) n))
