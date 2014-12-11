@@ -473,14 +473,14 @@ TODO
 Protocol definitions should use `clojure.core.typed/defprotocol` whose syntax is reminiscent of `defprotocol` and typed `fn`:
 
 ```clojure
-(defprotocol> IUnifyWithLVar
+(defprotocol IUnifyWithLVar
   (unify-with-lvar [v u :- LVar s :- ISubstitutions] :- (U ISubstitutions Fail)))
 ```
 
 Polymorphic protocols are supported:
 
 ```clojure
-(t/defprotocol [a b] Lens
+(defprotocol [a b] Lens
   (-fetch [l x :- a] :- b)
   (-putback [l x :- a v :- b] :- a))
 ```
