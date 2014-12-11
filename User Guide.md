@@ -470,12 +470,25 @@ TODO
 
 ## Annotating Protocols
 
+Protocol definitions should use `clojure.core.typed/defprotocol` whose syntax is reminiscent of `defprotocol` and typed `fn`:
+
+```clojure
+(defprotocol> IUnifyWithLVar
+  (unify-with-lvar [v u :- LVar s :- ISubstitutions] :- (U ISubstitutions Fail)))
+```
+
+Polymorphic protocols are supported:
+
+```clojure
+(t/defprotocol [a b] Lens
+  (-fetch [l x :- a] :- b)
+  (-putback [l x :- a v :- b] :- a))
+```
+
 `clojure.core.typed/ann-protocol` annotates protocols.
 
 Takes a name and a optionally a :methods keyword argument mapping
 method names to expected types.
-
-Protocol definitions should use `clojure.core.typed/defprotocol>` (identical syntax to `defprotocol`).
 
 ```clojure
 (ann-protocol IUnifyWithLVar
