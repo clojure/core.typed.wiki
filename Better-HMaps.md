@@ -17,7 +17,7 @@ How to handle complete/partial maps?
 
 By utilising type variable bounds, we can assert that the first argument to `Key` is always an `IPersistentMap`. 
 
-eg. `(All [ [x :< (IPersistentMap Any Any)] ] (Key x ':a Number))
+eg. `(All [ [x :< (IPersistentMap Any Any)] ] (Key x ':a Number))`
 
 By combining these special types we can build up expressive HMaps. Order matters!
 
