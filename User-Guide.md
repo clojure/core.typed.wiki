@@ -111,8 +111,8 @@ that relies on the dereferenced value of a var, it requires an expected type.
 clojure.core.typed=> (declare abc)
 #'clojure.core.typed/abc
 clojure.core.typed=> (cf abc)
-Type Error (:) Unannotated var clojure.core.typed.test.core/foo
-in: clojure.core.typed.test.core/foo
+Type Error (:) Unannotated var clojure.core.typed.test.core/abc
+in: clojure.core.typed.test.core/abc
 
 
 ExceptionInfo Type Checker: Found 1 error  clojure.core/ex-info (core.clj:4327)
