@@ -1,6 +1,6 @@
 I take this from here: https://groups.google.com/forum/#!topic/clojure/Fi5JtNHAON4 where Ambroise nicely explained the difference in terms of java services.
 
-To understand the difference betweeen interface and union it might help thinking in terms of Java interfaces, Foo and Bar.
+To understand the difference between intersection and union it might help thinking in terms of Java interfaces, Foo and Bar.
 
     (definterface Foo
       (foo []))
