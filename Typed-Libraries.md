@@ -4,3 +4,4 @@
 * [pulsar](https://github.com/puniverse/pulsar) - Lightweight threads, CSP and Erlang-like actors for Clojure
 * [re.typed](https://github.com/brehaut/re.typed) - Clojure regular expressions without the massive type union
 * [schema-typer](https://github.com/circleci/schema-typer) - Generate core.typed annotations from Schemas
+* [trello](https://github.com/bsima/trello) - a lightweight wrapper for the Trello API
