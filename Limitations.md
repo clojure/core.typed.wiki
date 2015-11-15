@@ -1,48 +1,5 @@
 # Limitations
 
-## Namespace management
-
-Typed dependencies NYI (not yet implemented).
-
-## Destructuring
-
-Only map destructuring *without* options is supported.
-
-Other forms of destructuring require equality filters.
-
-## Shadowing bindings
-
-If an argument is shadowed and the shadowed binding is referenced
-in filters or object then the shadow is indistinguishable from the parameter
-and parameter will be incorrectly abstracted.
-
-eg.
-```clojure
-(fn [a]
-  (if (= a 1)
-    (let [a 'foo] ; here this shadows the argument, impossible to recover filters
-      a)          ; in fact any new filters about a will be incorrectly assumed to be the argument
-      false)) 
-```
-
-(See `abstract-result` in `typed/test.clj`)
-
-## Dotted Functions
-
-A dotted function contains a dotted variable in its function type.
-
-eg. map's type: 
-     `(All [c a b ...]
-                [[a b ... b -> c] (U nil (Seqable a)) (U nil (Seqable b)) ... b -> (Seqable c)]))`
-
-                Currently core.typed does not support *any* checking of use or definition of
-                dotted functions, only syntax to define its type.
-
-## Rest Arguments
-
-Currently cannot check the definition of functions with rest arguments,
-but usage checking should work.
-
 ## Using `filter`
 
 Not everything can be inferred from a `filter`. A common example is
