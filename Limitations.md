@@ -2,7 +2,7 @@
 
 ## Namespace management
 
-Typed dependencies NYI.
+Typed dependencies NYI (not yet implemented).
 
 ## Destructuring
 
