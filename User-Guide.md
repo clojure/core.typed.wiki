@@ -298,7 +298,7 @@ Equivalently, the type:
 is shorthand for:
 
 ```clojure
-(All [[x :> Nothing :&lt; Any]] ...)
+(All [[x :> Nothing :< Any]] ...)
 ```
 
 We use bounds to ensure a type variable can only be instantiated to a particular type.
@@ -306,7 +306,7 @@ We use bounds to ensure a type variable can only be instantiated to a particular
 The type of an identity function that only accepts `Number`s can be written:
 
 ```clojure
-(All [[x :&lt; Number]]
+(All [[x :< Number]]
   [x -> x])
 ```
 
@@ -323,7 +323,7 @@ A type variable can be bounded by a type of a higher-kind, or higher-rank.
 ```clojure
 (defalias AnyMonad 
   "A monad with bind, result, and optionally zero and plus."
-  (TFn [[m :&lt; (TFn [[x :variance :covariant]] Any)]]
+  (TFn [[m :< (TFn [[x :variance :covariant]] Any)]]
     '{:m-bind (All [x y]
                 [(m x) [x -> (m y)] -> (m y)])
       :m-result (All [x]
